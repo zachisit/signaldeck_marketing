@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Walk-Forward Analysis Software — Test Your Edge | SignalDeck</title>
-    <meta name="description" content="Run walk-forward analysis on your own trade history: in-sample vs out-of-sample windows, WFE scoring and curve-fit detection, automatic inside SignalDeck.">
+    <meta name="description" content="Walk-forward analysis on your backtests: an 80/20 in-sample/out-of-sample split and a Pass or Likely Overfitted verdict from out-of-sample Sharpe and return.">
     <meta name="keywords" content="walk-forward analysis trading, walk forward optimization, backtesting walk forward, WFA trading, out-of-sample backtest, curve fitting trading, overfitting trading strategy, strategy validation trading">
     <meta name="author" content="SignalDeck">
 
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sgnldk.com/walk-forward-analysis/">
     <meta property="og:title" content="Walk-Forward Analysis Software — Test Your Edge | SignalDeck">
-    <meta property="og:description" content="Run walk-forward analysis on your own trade history: in-sample vs out-of-sample windows, WFE scoring and curve-fit detection, automatic inside SignalDeck.">
+    <meta property="og:description" content="Walk-forward analysis on your backtests: an 80/20 in-sample/out-of-sample split and a Pass or Likely Overfitted verdict from out-of-sample Sharpe and return.">
     <meta property="og:image" content="https://sgnldk.com/assets/banner-01m-walk-forward.png">
     <meta property="og:image:width" content="1500">
     <meta property="og:image:height" content="750">
@@ -32,7 +32,7 @@
     <meta name="twitter:site" content="@sgnldk">
     <meta name="twitter:url" content="https://sgnldk.com/walk-forward-analysis/">
     <meta name="twitter:title" content="Walk-Forward Analysis Software — Test Your Edge | SignalDeck">
-    <meta name="twitter:description" content="Run walk-forward analysis on your own trade history: in-sample vs out-of-sample windows, WFE scoring and curve-fit detection, automatic inside SignalDeck.">
+    <meta name="twitter:description" content="Walk-forward analysis on your backtests: an 80/20 in-sample/out-of-sample split and a Pass or Likely Overfitted verdict from out-of-sample Sharpe and return.">
     <meta name="twitter:image" content="https://sgnldk.com/assets/banner-01m-walk-forward.png">
 
     <script type="application/ld+json">
@@ -64,7 +64,7 @@
             "name": "How does SignalDeck run Walk-Forward Analysis?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "SignalDeck splits your backtest data 80% in-sample and 20% out-of-sample. Grid-search optimization runs on the in-sample window to find the best parameters. Those same parameters are then tested on the out-of-sample window. The result is a Pass or Likely Overfitted verdict plus a WFE ratio. WFE above 0.60 is a strong result."
+                "text": "On any backtest covering at least two years, SignalDeck splits the trading days 80% in-sample and 20% out-of-sample and runs the same strategy rules, with the same settings, on each window. If there are fewer than 30 trades in total, or fewer than 10 out-of-sample, the verdict is Insufficient Sample. Otherwise the verdict is Pass when the out-of-sample window has a Sharpe ratio above 0 and a total return above -10%, and Likely Overfitted when it does not. It also reports CAGR degradation: in-sample CAGR minus out-of-sample CAGR, in percentage points."
             }
         },
         {
@@ -179,10 +179,10 @@
                         Standard backtesting optimizes strategy parameters on historical data and reports the result. The problem: those parameters were chosen because they worked on that specific history. When you run the same strategy on new data — the next month, the next quarter — the parameters often fall apart. This is curve-fitting, and it's why most backtested strategies fail live.
                     </p>
                     <p class="text-zinc-400 leading-relaxed mb-6">
-                        Walk-Forward Analysis solves this by creating a genuine out-of-sample test. Your historical data is split: 80% in-sample (optimization window) and 20% out-of-sample (validation window). The strategy is optimized only on the in-sample data. Then it runs, unchanged, on the out-of-sample period — data it has never influenced.
+                        Walk-Forward Analysis solves this by creating a genuine out-of-sample test. SignalDeck splits the trading days in your backtest: the first 80% are in-sample, the last 20% are out-of-sample. It runs the same strategy rules, with the same settings, on each window separately. Tune your settings on the in-sample period only, and the out-of-sample window stays data your choices never influenced.
                     </p>
                     <p class="text-zinc-400 leading-relaxed">
-                        If the strategy generates positive R in both windows, it has shown it can generalize to new conditions. That's the closest thing to a live test you can run before going live. If it only works in-sample, you've caught a curve-fitted strategy before it costs you real capital.
+                        If the out-of-sample window still has a positive Sharpe ratio and has not lost more than 10%, the strategy has shown it can hold up on new conditions. That's the closest thing to a live test you can run before going live. If it only works in-sample, you've caught a curve-fitted strategy before it costs you real capital.
                     </p>
                 </div>
 
@@ -193,28 +193,28 @@
                         <div class="space-y-3">
                             <div>
                                 <div class="flex justify-between text-xs font-mono mb-1">
-                                    <span class="text-blue-400">IN-SAMPLE (80%) — Optimization window</span>
+                                    <span class="text-blue-400">IN-SAMPLE (80%) — Development window</span>
                                     <span class="text-zinc-500">Jan–Oct</span>
                                 </div>
                                 <div class="w-full bg-zinc-800 rounded-full h-3">
                                     <div class="bg-blue-500/70 h-3 rounded-full" style="width:80%"></div>
                                 </div>
-                                <p class="text-[10px] font-mono text-zinc-600 mt-1">Parameters are chosen here. Strategy is fitted to this data.</p>
+                                <p class="text-[10px] font-mono text-zinc-600 mt-1">The earlier 80% of trading days. Tune your settings here.</p>
                             </div>
                             <div>
                                 <div class="flex justify-between text-xs font-mono mb-1">
-                                    <span class="text-purple-400">OUT-OF-SAMPLE (20%) — Validation window</span>
+                                    <span class="text-purple-400">OUT-OF-SAMPLE (20%) — Test window</span>
                                     <span class="text-zinc-500">Nov–Dec</span>
                                 </div>
                                 <div class="w-full bg-zinc-800 rounded-full h-3">
                                     <div class="bg-purple-500/70 h-3 rounded-full" style="width:20%"></div>
                                 </div>
-                                <p class="text-[10px] font-mono text-zinc-600 mt-1">Same parameters run here — never seen during optimization.</p>
+                                <p class="text-[10px] font-mono text-zinc-600 mt-1">Same rules, same settings, run on the last 20% of trading days.</p>
                             </div>
                         </div>
                         <div class="mt-5 bg-zinc-950 border border-zinc-700 rounded-lg p-4">
-                            <p class="text-xs font-mono text-zinc-400 mb-2">Walk-Forward Efficiency (WFE)</p>
-                            <p class="text-zinc-400 text-sm">WFE = out-of-sample R ÷ in-sample R. A WFE above <span class="text-white font-semibold">0.60</span> indicates robust generalization. Below 0.3 suggests overfit. SignalDeck calculates this automatically.</p>
+                            <p class="text-xs font-mono text-zinc-400 mb-2">How the verdict is decided</p>
+                            <p class="text-zinc-400 text-sm">Fewer than <span class="text-white font-semibold">30</span> trades in total, or fewer than <span class="text-white font-semibold">10</span> out-of-sample: <span class="text-white font-semibold">Insufficient Sample</span>. Otherwise <span class="text-white font-semibold">Pass</span> when the out-of-sample Sharpe ratio is above 0 and the out-of-sample return is above -10%, and <span class="text-white font-semibold">Likely Overfitted</span> when it is not. SignalDeck also shows CAGR degradation: in-sample CAGR minus out-of-sample CAGR.</p>
                         </div>
                     </div>
 
@@ -222,20 +222,20 @@
                         <div class="bg-zinc-900 border border-emerald-500/20 rounded-xl p-4">
                             <p class="text-xs font-mono text-zinc-500 mb-2 uppercase">✓ PASS verdict</p>
                             <div class="space-y-1 text-xs font-mono">
-                                <div class="flex justify-between"><span class="text-zinc-500">In-sample</span><span class="text-emerald-400">+42R</span></div>
-                                <div class="flex justify-between"><span class="text-zinc-500">Out-of-sample</span><span class="text-emerald-400">+11R</span></div>
-                                <div class="flex justify-between"><span class="text-zinc-500">WFE</span><span class="text-blue-400">0.68</span></div>
+                                <div class="flex justify-between"><span class="text-zinc-500">OOS Sharpe</span><span class="text-emerald-400">1.10</span></div>
+                                <div class="flex justify-between"><span class="text-zinc-500">OOS return</span><span class="text-emerald-400">+9.0%</span></div>
+                                <div class="flex justify-between"><span class="text-zinc-500">OOS trades</span><span class="text-blue-400">34</span></div>
                             </div>
-                            <p class="text-[10px] font-mono text-emerald-500/70 mt-3">Edge generalizes. Safe to trade.</p>
+                            <p class="text-[10px] font-mono text-emerald-500/70 mt-3">Held up on unseen data.</p>
                         </div>
                         <div class="bg-zinc-900 border border-rose-500/20 rounded-xl p-4">
-                            <p class="text-xs font-mono text-zinc-500 mb-2 uppercase">✗ FAIL verdict</p>
+                            <p class="text-xs font-mono text-zinc-500 mb-2 uppercase">✗ LIKELY OVERFITTED</p>
                             <div class="space-y-1 text-xs font-mono">
-                                <div class="flex justify-between"><span class="text-zinc-500">In-sample</span><span class="text-emerald-400">+38R</span></div>
-                                <div class="flex justify-between"><span class="text-zinc-500">Out-of-sample</span><span class="text-rose-400">-4R</span></div>
-                                <div class="flex justify-between"><span class="text-zinc-500">WFE</span><span class="text-rose-400">-0.10</span></div>
+                                <div class="flex justify-between"><span class="text-zinc-500">OOS Sharpe</span><span class="text-rose-400">-0.40</span></div>
+                                <div class="flex justify-between"><span class="text-zinc-500">OOS return</span><span class="text-rose-400">-11.0%</span></div>
+                                <div class="flex justify-between"><span class="text-zinc-500">OOS trades</span><span class="text-blue-400">29</span></div>
                             </div>
-                            <p class="text-[10px] font-mono text-rose-500/70 mt-3">Curve-fitted. Would fail live.</p>
+                            <p class="text-[10px] font-mono text-rose-500/70 mt-3">Fell apart on unseen data.</p>
                         </div>
                     </div>
                 </div>
@@ -258,7 +258,7 @@
                             <span class="text-purple-400 text-sm font-bold">01</span>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-3">Walk-Forward Analysis</h3>
-                        <p class="text-zinc-400 text-sm leading-relaxed mb-4">80/20 in-sample/out-of-sample split. Pass/Fail verdict. WFE ratio. Detects curve-fitting before it costs you money.</p>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-4">80/20 in-sample/out-of-sample split. Pass, Likely Overfitted or Insufficient Sample verdict, plus CAGR degradation. Detects curve-fitting before it costs you money.</p>
                         <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-xs font-mono">
                             <div class="flex justify-between mb-1"><span class="text-zinc-500">Question answered</span></div>
                             <span class="text-purple-400">Is the edge real or fitted?</span>
@@ -309,10 +309,10 @@
                         <span class="text-purple-400">in Practice</span>
                     </h2>
                     <p class="text-zinc-400 leading-relaxed mb-6">
-                        Here's a real example: an EMA 9/21 crossover strategy on EURUSD H1. In-sample optimization found the best parameters and returned +41R. The same parameters, run untouched on the out-of-sample window, returned +10.8R — a WFE of 0.74. Verdict: Pass.
+                        An illustrative example: an EMA 9/21 crossover strategy on EURUSD H1. The in-sample window returned +38.2%. The same rules, run untouched on the out-of-sample window, returned +6.1% across 41 trades with a Sharpe ratio of 0.92. CAGR fell by 4.8 percentage points. Sharpe above 0 and return above -10%: verdict Pass.
                     </p>
                     <p class="text-zinc-400 leading-relaxed mb-6">
-                        Compare that to a RSI strategy on the same data: +44R in-sample, then -2.1R out-of-sample. WFE: -0.05. Verdict: Likely Overfitted. The RSI parameters were tuned to the past. The EMA parameters generalized. You know this before you ever go live.
+                        Compare that to an RSI strategy on the same data: +41.5% in-sample, then -12.4% out-of-sample with a Sharpe ratio of -0.61. CAGR fell by 31.7 percentage points. Verdict: Likely Overfitted. The RSI settings were tuned to the past. The EMA settings held up. You know this before you ever go live. And if a strategy trades too rarely to judge (under 30 trades in total, or under 10 out-of-sample), SignalDeck says Insufficient Sample instead of guessing.
                     </p>
                     <p class="text-zinc-400 leading-relaxed">
                         This is why WFA is the standard test in professional quant shops — and why it's been missing from retail trading tools until now. SignalDeck runs the full in-sample/out-of-sample split automatically, on your instrument and timeframe.
@@ -323,7 +323,7 @@
                     <div class="absolute -inset-1 bg-gradient-to-br from-purple-600/10 to-blue-600/10 rounded-2xl blur-xl opacity-40 group-hover:opacity-80 transition duration-1000"></div>
                     <div class="relative bg-zinc-950 border border-zinc-800 rounded-xl p-6 shadow-2xl">
                         <div class="flex items-center justify-between mb-5 border-b border-zinc-800/50 pb-4">
-                            <span class="text-xs font-mono text-zinc-500">Walk-Forward Analysis Results</span>
+                            <span class="text-xs font-mono text-zinc-500">Walk-Forward Analysis Results (illustrative)</span>
                         </div>
                         <div class="space-y-4">
                             <div class="bg-zinc-900 border border-emerald-500/20 rounded-xl p-4">
@@ -332,9 +332,9 @@
                                     <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">✓ PASS</span>
                                 </div>
                                 <div class="grid grid-cols-3 gap-2 text-center">
-                                    <div><p class="text-[10px] font-mono text-zinc-500">In-Sample</p><p class="text-sm font-mono font-bold text-emerald-400">+41R</p></div>
-                                    <div><p class="text-[10px] font-mono text-zinc-500">Out-of-Sample</p><p class="text-sm font-mono font-bold text-emerald-400">+10.8R</p></div>
-                                    <div><p class="text-[10px] font-mono text-zinc-500">WFE</p><p class="text-sm font-mono font-bold text-blue-400">0.74</p></div>
+                                    <div><p class="text-[10px] font-mono text-zinc-500">OOS Return</p><p class="text-sm font-mono font-bold text-emerald-400">+6.1%</p></div>
+                                    <div><p class="text-[10px] font-mono text-zinc-500">OOS Sharpe</p><p class="text-sm font-mono font-bold text-emerald-400">0.92</p></div>
+                                    <div><p class="text-[10px] font-mono text-zinc-500">CAGR Drop</p><p class="text-sm font-mono font-bold text-blue-400">4.8 pts</p></div>
                                 </div>
                             </div>
                             <div class="bg-zinc-900 border border-rose-500/20 rounded-xl p-4">
@@ -343,9 +343,9 @@
                                     <span class="text-xs font-mono text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">✗ OVERFITTED</span>
                                 </div>
                                 <div class="grid grid-cols-3 gap-2 text-center">
-                                    <div><p class="text-[10px] font-mono text-zinc-500">In-Sample</p><p class="text-sm font-mono font-bold text-emerald-400">+44R</p></div>
-                                    <div><p class="text-[10px] font-mono text-zinc-500">Out-of-Sample</p><p class="text-sm font-mono font-bold text-rose-400">-2.1R</p></div>
-                                    <div><p class="text-[10px] font-mono text-zinc-500">WFE</p><p class="text-sm font-mono font-bold text-rose-400">-0.05</p></div>
+                                    <div><p class="text-[10px] font-mono text-zinc-500">OOS Return</p><p class="text-sm font-mono font-bold text-rose-400">-12.4%</p></div>
+                                    <div><p class="text-[10px] font-mono text-zinc-500">OOS Sharpe</p><p class="text-sm font-mono font-bold text-rose-400">-0.61</p></div>
+                                    <div><p class="text-[10px] font-mono text-zinc-500">CAGR Drop</p><p class="text-sm font-mono font-bold text-rose-400">31.7 pts</p></div>
                                 </div>
                             </div>
                             <div class="bg-zinc-900/50 border border-zinc-800 rounded-lg p-3">
@@ -370,7 +370,7 @@
                 </div>
                 <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
                     <p class="text-white font-semibold mb-2">How does SignalDeck run Walk-Forward Analysis?</p>
-                    <p class="text-zinc-400 text-sm leading-relaxed">SignalDeck splits your backtest data 80% in-sample and 20% out-of-sample. Grid-search optimization runs on the in-sample window to find the best parameters. Those same parameters are then tested on the out-of-sample window. The result is a Pass or Likely Overfitted verdict plus a WFE ratio. WFE above 0.60 is a strong result.</p>
+                    <p class="text-zinc-400 text-sm leading-relaxed">On any backtest covering at least two years, SignalDeck splits the trading days 80% in-sample and 20% out-of-sample and runs the same strategy rules, with the same settings, on each window. If there are fewer than 30 trades in total, or fewer than 10 out-of-sample, the verdict is Insufficient Sample. Otherwise the verdict is Pass when the out-of-sample window has a Sharpe ratio above 0 and a total return above -10%, and Likely Overfitted when it does not. It also reports CAGR degradation: in-sample CAGR minus out-of-sample CAGR, in percentage points.</p>
                 </div>
                 <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
                     <p class="text-white font-semibold mb-2">What is curve-fitting and why is it dangerous?</p>

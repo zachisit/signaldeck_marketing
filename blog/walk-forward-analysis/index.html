@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Walk-Forward Analysis: The Overfitting Detector | SignalDeck</title>
-    <meta name="description" content="Walk-forward analysis tests whether your strategy works on unseen data — or just memorized the past. How it works, WFE thresholds, and periods needed.">
+    <meta name="description" content="Walk-forward analysis tests whether your strategy works on unseen data or just memorized the past. How it works, WFE rules of thumb, and how SignalDeck decides.">
     <meta name="keywords" content="walk-forward analysis trading, walk-forward optimization, backtesting overfitting, out-of-sample testing trading, walk-forward efficiency ratio, strategy robustness testing, trading system validation, curve fitting trading">
     <meta name="author" content="SignalDeck">
 
@@ -54,7 +54,7 @@
         "@id": "https://sgnldk.com/#org"
     },
     "datePublished": "2026-05-20",
-    "dateModified": "2026-08-06",
+    "dateModified": "2026-11-29",
     "image": "https://sgnldk.com/assets/banner-01m-walk-forward.png",
     "mainEntityOfPage": {
         "@type": "WebPage",
@@ -79,10 +79,10 @@
             },
             {
                 "@type": "Question",
-                "name": "What is walk-forward efficiency ratio?",
+                "name": "What is the walk-forward efficiency ratio?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The walk-forward efficiency ratio (WFE) is the ratio of out-of-sample performance to in-sample performance, expressed as a percentage. For example, if your strategy returns 40% annualised in-sample and 28% annualised out-of-sample, the WFE is 70%. A WFE above 50% generally indicates a robust strategy. Below 30% suggests significant overfitting — the strategy worked on the training data but degraded substantially when exposed to unseen data."
+                    "text": "The walk-forward efficiency ratio (WFE) is out-of-sample performance divided by in-sample performance, usually annualised return, expressed as a percentage. For example, 40% annualised in-sample and 28% annualised out-of-sample is a WFE of 70%. A common industry rule of thumb treats a WFE above 50% as robust and below 30% as a sign of significant overfitting. SignalDeck does not use WFE for its verdict: it judges the out-of-sample window directly, on its Sharpe ratio and total return."
                 }
             },
             {
@@ -263,9 +263,9 @@
             </p>
 
             <!-- The Efficiency Ratio -->
-            <h2 class="text-2xl font-bold text-white mt-12 mb-4">The Walk-Forward Efficiency Ratio</h2>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">The Walk-Forward Efficiency Ratio: An Industry Rule of Thumb</h2>
             <p class="text-zinc-300 leading-relaxed mb-4">
-                The efficiency ratio (WFE) is the core diagnostic from a walk-forward test:
+                The efficiency ratio (WFE) is the most widely quoted diagnostic from a walk-forward test. It is general industry practice, not how SignalDeck decides its verdict (that is covered below):
             </p>
             <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto mb-4">
                 WFE = OOS Annualised Return &divide; IS Annualised Return
@@ -279,11 +279,14 @@ OOS average annual return: 27%
 
 WFE = 27 / 42 = 0.64  &rarr;  64% efficiency
             </div>
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                Practitioners commonly read WFE with bands like the ones below. Treat them as a rule of thumb: they are not a formal standard, and different sources draw the lines in different places.
+            </p>
             <div class="overflow-x-auto mb-6">
                 <table class="w-full bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden text-sm">
                     <thead>
                         <tr class="bg-zinc-800 text-xs font-mono uppercase tracking-wider text-zinc-400">
-                            <th class="px-4 py-3 text-left font-semibold">WFE Range</th>
+                            <th class="px-4 py-3 text-left font-semibold">WFE Range (rule of thumb)</th>
                             <th class="px-4 py-3 text-left font-semibold">Interpretation</th>
                         </tr>
                     </thead>
@@ -321,6 +324,23 @@ WFE = 27 / 42 = 0.64  &rarr;  64% efficiency
             </p>
             <p class="text-zinc-300 leading-relaxed mb-6">
                 This creates a data requirement problem for newer traders: walk-forward analysis needs years of history to run properly. For strategies with shorter trade duration or higher frequency, you can compress the timescale — but the OOS sample size in terms of trades is the real binding constraint. Each OOS window should contain enough trades to be individually meaningful, typically 30 or more.
+            </p>
+
+            <!-- How SignalDeck decides -->
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">How SignalDeck Decides the Verdict</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">
+                SignalDeck's built-in Walk-Forward Analysis is simpler than the rolling, multi-window procedure described above, and it does not compute WFE. On any backtest covering at least two years, it splits the trading days once: the first 80% are in-sample, the last 20% are out-of-sample. It runs your strategy's rules, with the same settings, on each window, then checks the result in this order:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 text-zinc-300 leading-relaxed mb-6">
+                <li><strong class="text-white">Insufficient Sample</strong> when there are fewer than 30 trades across both windows, or fewer than 10 in the out-of-sample window. There are too few trades to judge, so no Pass or Fail is given.</li>
+                <li><strong class="text-white">Pass</strong> when the out-of-sample window has a Sharpe ratio above 0 and a total return above -10%.</li>
+                <li><strong class="text-white">Likely Overfitted</strong> in every other case.</li>
+            </ul>
+            <p class="text-zinc-300 leading-relaxed mb-6">
+                Next to the verdict, SignalDeck reports CAGR degradation: in-sample CAGR minus out-of-sample CAGR, in percentage points. It is a subtraction, not a ratio. An in-sample CAGR of 18% and an out-of-sample CAGR of 11% shows 7 points of degradation. It tells you how much the edge shrank on unseen data, but it does not change the verdict.
+            </p>
+            <p class="text-zinc-300 leading-relaxed mb-6">
+                Because this is a single split, treat a Pass as a minimum bar rather than proof, and keep the out-of-sample window honest by tuning your settings on the in-sample years only. See <a href="../../walk-forward-analysis/" class="text-blue-400 hover:text-blue-300 transition-colors">SignalDeck's Walk-Forward Analysis page</a> for worked examples of each verdict.
             </p>
 
             <!-- WFA and Live Trading -->
@@ -368,7 +388,7 @@ WFE = 27 / 42 = 0.64  &rarr;  64% efficiency
 
                     <div>
                         <p class="text-white font-semibold mb-2">What is the walk-forward efficiency ratio?</p>
-                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">The walk-forward efficiency ratio (WFE) is OOS annualised return divided by IS annualised return, expressed as a percentage. A WFE above 50% generally indicates a robust strategy. Below 30% suggests significant overfitting — the strategy worked on training data but degraded substantially when exposed to unseen data. Some degradation is always expected; what you're measuring is how much of the in-sample edge survives.</p>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">The walk-forward efficiency ratio (WFE) is out-of-sample performance divided by in-sample performance, usually annualised return, expressed as a percentage. For example, 40% annualised in-sample and 28% annualised out-of-sample is a WFE of 70%. A common industry rule of thumb treats a WFE above 50% as robust and below 30% as a sign of significant overfitting. SignalDeck does not use WFE for its verdict: it judges the out-of-sample window directly, on its Sharpe ratio and total return.</p>
                     </div>
 
                     <div>
@@ -411,7 +431,7 @@ WFE = 27 / 42 = 0.64  &rarr;  64% efficiency
                     <a href="../../compare/tradesviz/" class="group block bg-zinc-900/50 border border-zinc-800 hover:border-zinc-600 rounded-lg p-5 transition-colors">
                         <span class="text-xs font-mono text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded mb-3 inline-block">Compare</span>
                         <p class="text-white font-semibold group-hover:text-blue-400 transition-colors text-sm leading-snug">SignalDeck vs TradesViz</p>
-                        <p class="text-zinc-500 text-xs mt-1">TradesViz has Monte Carlo on its Platinum plan but no Walk-Forward Analysis and no WFE ratio for overfitting detection.</p>
+                        <p class="text-zinc-500 text-xs mt-1">TradesViz has Monte Carlo on its Platinum plan but no Walk-Forward Analysis and no out-of-sample overfitting verdict.</p>
                     </a>
                 </div>
             </div>
@@ -495,8 +515,8 @@ WFE = 27 / 42 = 0.64  &rarr;  64% efficiency
             <h2 class="text-2xl font-bold text-white mb-10 text-center">More Questions</h2>
             <div class="space-y-6">
                 <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-6">
-                    <h3 class="text-base font-bold text-white mb-2">What is walk-forward efficiency ratio?</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed">The walk-forward efficiency ratio (WFE) is the ratio of out-of-sample performance to in-sample performance, expressed as a percentage. For example, if your strategy returns 40% annualised in-sample and 28% annualised out-of-sample, the WFE is 70%. A WFE above 50% generally indicates a robust strategy. Below 30% suggests significant overfitting — the strategy worked on the training data but degraded substantially when exposed to unseen data.</p>
+                    <h3 class="text-base font-bold text-white mb-2">What is the walk-forward efficiency ratio?</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">The walk-forward efficiency ratio (WFE) is out-of-sample performance divided by in-sample performance, usually annualised return, expressed as a percentage. For example, 40% annualised in-sample and 28% annualised out-of-sample is a WFE of 70%. A common industry rule of thumb treats a WFE above 50% as robust and below 30% as a sign of significant overfitting. SignalDeck does not use WFE for its verdict: it judges the out-of-sample window directly, on its Sharpe ratio and total return.</p>
                 </div>
             </div>
         </div>

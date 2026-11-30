@@ -33,6 +33,15 @@
     ================================================================ -->
 
     <item>
+      <title>Your Trading Brief in ChatGPT, With SignalDeck</title>
+      <link>https://sgnldk.com/blog/chatgpt-daily-trading-brief/</link>
+      <guid isPermaLink="true">https://sgnldk.com/blog/chatgpt-daily-trading-brief/</guid>
+      <pubDate>Mon, 30 Nov 2026 18:59:00 +0000</pubDate>
+      <description>One question in ChatGPT, one answer from your SignalDeck journal: open positions and heat, yesterday's closed P&amp;L, triggered alerts, the next two days of high-impact events and trades waiting for review.</description>
+      <content:encoded>Short product post built around a demo video: one question in ChatGPT, answered by SignalDeck's read-only get_daily_brief MCP tool, returns open positions with portfolio heat, today's and yesterday's closed P&amp;L, recently triggered alerts, high-impact economic events in the next two days for the currencies held, news counts for recently traded stocks, the review queue of trades awaiting a post-mortem, and progress on monthly goals. It recommends checking the answer against the source: the video moves from ChatGPT to SignalDeck's Today page to confirm the positions and open risk against the account itself. The connection uses SignalDeck's MCP server with OAuth sign-in and consent; the brief is read-only. Sections that depend on a paid feature, such as news, follow the user's plan. Screenshots and video come from a demo account.</content:encoded>
+      <enclosure url="https://sgnldk.com/assets/chatgpt-daily-brief-video.png" length="0" type="image/png"/>
+    </item>
+    <item>
       <title>A 15-Minute Monthly Review for Stock and Crypto Holders, Run by Your AI Assistant</title>
       <link>https://sgnldk.com/blog/monthly-portfolio-review-ai/</link>
       <guid isPermaLink="true">https://sgnldk.com/blog/monthly-portfolio-review-ai/</guid>

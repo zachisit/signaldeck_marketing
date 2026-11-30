@@ -58,7 +58,7 @@
         "@id": "https://sgnldk.com/blog/tradezella-backtesting-review/"
     },
     "datePublished": "2026-06-30",
-    "dateModified": "2026-08-06",
+    "dateModified": "2026-11-29",
     "image": "https://sgnldk.com/assets/banner-01e-monte-carlo.png"
 }
     </script>
@@ -306,10 +306,10 @@
                 <li><strong>Out-of-sample (20%):</strong> unseen data used to test whether the optimized parameters actually hold</li>
             </ul>
             <p>
-                The Walk-Forward Efficiency (WFE) ratio measures out-of-sample performance divided by in-sample performance. A ratio close to 1.0 means the strategy generalizes well to new data. A ratio near zero or negative means it was curve-fitted — it looked good only because the parameters were tuned specifically to the historical data it was tested on.
+                A common way to summarise the result is the Walk-Forward Efficiency (WFE) ratio: out-of-sample performance divided by in-sample performance. A ratio close to 1.0 means the strategy generalizes well to new data. A ratio near zero or negative means it was curve-fitted. SignalDeck does not use WFE for its verdict. It judges the out-of-sample window directly: Pass when the out-of-sample Sharpe ratio is above 0 and the return is above -10%, Likely Overfitted otherwise, and Insufficient Sample when there are fewer than 30 trades in total or fewer than 10 out-of-sample.
             </p>
 
-            <!-- WFE examples -->
+            <!-- WFA verdict examples (illustrative) -->
             <div class="my-8 grid sm:grid-cols-2 gap-4">
                 <div class="bg-zinc-900/50 border border-green-500/20 rounded-xl p-5">
                     <div class="flex items-center gap-2 mb-3">
@@ -318,22 +318,22 @@
                     </div>
                     <p class="text-xs text-zinc-400 mb-3">EMA 9/21 crossover · EURUSD · 15min</p>
                     <div class="space-y-1.5 text-sm">
-                        <div class="flex justify-between"><span class="text-zinc-500">In-sample</span><span class="text-white font-mono">+41R</span></div>
-                        <div class="flex justify-between"><span class="text-zinc-500">Out-of-sample</span><span class="text-white font-mono">+10.8R</span></div>
-                        <div class="flex justify-between"><span class="text-zinc-500">WFE ratio</span><span class="text-green-400 font-mono">0.74</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-500">Out-of-sample return</span><span class="text-white font-mono">+6.1%</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-500">Out-of-sample Sharpe</span><span class="text-white font-mono">0.92</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-500">CAGR degradation</span><span class="text-green-400 font-mono">4.8 pts</span></div>
                     </div>
                     <p class="text-xs text-zinc-500 mt-3">Performance held on unseen data. Strategy is generalizable.</p>
                 </div>
                 <div class="bg-zinc-900/50 border border-red-500/20 rounded-xl p-5">
                     <div class="flex items-center gap-2 mb-3">
                         <span class="w-2 h-2 rounded-full bg-red-400 inline-block"></span>
-                        <span class="text-red-400 text-xs font-mono font-medium">FAIL — Overfitted</span>
+                        <span class="text-red-400 text-xs font-mono font-medium">LIKELY OVERFITTED</span>
                     </div>
                     <p class="text-xs text-zinc-400 mb-3">RSI 14 mean-reversion · EURUSD · 1hr</p>
                     <div class="space-y-1.5 text-sm">
-                        <div class="flex justify-between"><span class="text-zinc-500">In-sample</span><span class="text-white font-mono">+44R</span></div>
-                        <div class="flex justify-between"><span class="text-zinc-500">Out-of-sample</span><span class="text-white font-mono">−2.1R</span></div>
-                        <div class="flex justify-between"><span class="text-zinc-500">WFE ratio</span><span class="text-red-400 font-mono">−0.05</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-500">Out-of-sample return</span><span class="text-white font-mono">−12.4%</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-500">Out-of-sample Sharpe</span><span class="text-white font-mono">−0.61</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-500">CAGR degradation</span><span class="text-red-400 font-mono">31.7 pts</span></div>
                     </div>
                     <p class="text-xs text-zinc-500 mt-3">Collapsed on unseen data. Parameters were curve-fitted to history.</p>
                 </div>

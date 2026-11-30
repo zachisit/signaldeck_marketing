@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>SignalDeck — Banner 01-BO · Tax Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1500px; height: 750px; overflow: hidden; background: #09090b; }
+body { position: relative; }
+.band-top { position: absolute; top: 0; left: 0; right: 0; height: 125px; background: linear-gradient(to bottom, rgba(168,85,247,0.12) 0%, rgba(59,130,246,0.04) 55%, transparent 100%); }
+.band-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 123px; background: linear-gradient(105deg, #3b82f6 0%, #6366f1 45%, #a855f7 100%); }
+.stage { position: absolute; top: 125px; left: 0; width: 1500px; height: 500px; overflow: hidden; }
+</style>
+</head>
+<body>
+
+  <div class="band-top"></div>
+
+  <div class="stage">
+    <svg id="svg" width="1500" height="500" style="position:absolute;top:0;left:0;"></svg>
+
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,transparent 0%,transparent 58%,rgba(9,9,11,0.55) 70%,rgba(9,9,11,0.97) 84%);pointer-events:none;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(9,9,11,0.5) 0%,transparent 20%,transparent 80%,rgba(9,9,11,0.5) 100%);pointer-events:none;"></div>
+
+    <div style="position:absolute;top:54px;right:68px;text-align:right;z-index:10;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#3b82f6;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:14px;">SignalDeck</div>
+      <div style="font-size:70px;font-weight:900;letter-spacing:-0.038em;line-height:0.95;color:#fff;margin-bottom:14px;">
+        One Trade.<br>
+        <span style="background:linear-gradient(95deg,#60a5fa 0%,#a855f7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;">Two Lots.</span>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#52525b;letter-spacing:0.05em;margin-bottom:7px;">Trading Records Before Tax Season</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#3f3f46;letter-spacing:0.04em;">records, not tax advice &middot; hypothetical example</div>
+    </div>
+
+    <div style="position:absolute;bottom:26px;right:68px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#27272a;letter-spacing:0.1em;z-index:10;">sgnldk.com</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,#3b82f6,#a855f7);"></div>
+  </div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('svg');
+  function el(p, t, a, txt) { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (txt) e.textContent = txt; p.appendChild(e); return e; }
+  const mono = { 'font-family': 'JetBrains Mono, monospace' };
+  // The post's hypothetical scale-in: 50 @ 100 (Feb 3 2025) + 50 @ 140 (Aug 12 2025), all 100 sold @ 160 on Mar 2 2026.
+  const L = 56, C1 = 232, C2 = 520, TOP = 40, RH = 50, W = 870;
+  el(svg, 'text', { ...mono, x: C1, y: TOP, 'font-size': 13, 'font-weight': 700, fill: '#93c5fd', 'letter-spacing': '0.14em' }, 'STRATEGY LEDGER');
+  el(svg, 'text', { ...mono, x: C2, y: TOP, 'font-size': 13, 'font-weight': 700, fill: '#fcd34d', 'letter-spacing': '0.14em' }, 'TAX LEDGER');
+  const rows = [
+    ['SOLD',     ['MAR 2, 2026'],            ['MAR 2, 2026'],                         false],
+    ['QUANTITY', ['100 sh'],                 ['100 sh'],                              false],
+    ['PROCEEDS', ['$16,000'],                ['$16,000'],                             false],
+    ['BOUGHT',   ['FEB 3, 2025'],            ['FEB 3, 2025', 'AUG 12, 2025'],         true],
+    ['COST',     ['$12,000 · avg 120'],      ['$5,000', '$7,000'],                    true],
+    ['GAIN',     ['+$4,000'],                ['+$3,000 LONG', '+$1,000 SHORT'],       true],
+  ];
+  let y = TOP + 22;
+  rows.forEach(([lab, a, b, diff]) => {
+    const h = b.length > 1 ? RH + 20 : RH;
+    if (diff) el(svg, 'rect', { x: L - 14, y, width: W - L + 14, height: h - 6, rx: 8, fill: '#f59e0b', 'fill-opacity': 0.07, stroke: '#f59e0b', 'stroke-opacity': 0.35, 'stroke-width': 1 });
+    else el(svg, 'line', { x1: L - 14, y1: y + h - 3, x2: W, y2: y + h - 3, stroke: '#27272a', 'stroke-width': 1 });
+    const ty = y + (h - 6) / 2 + 5 - (b.length > 1 ? 11 : 0);
+    el(svg, 'text', { ...mono, x: L, y: y + (h - 6) / 2 + 5, 'font-size': 11, 'font-weight': 700, fill: diff ? '#a1a1aa' : '#52525b', 'letter-spacing': '0.12em' }, lab);
+    a.forEach((t, i) => el(svg, 'text', { ...mono, x: C1, y: ty + (b.length > 1 ? 11 : 0), 'font-size': 17, 'font-weight': 700, fill: diff ? '#bfdbfe' : '#71717a' }, t));
+    b.forEach((t, i) => el(svg, 'text', { ...mono, x: C2, y: ty + i * 22, 'font-size': 17, 'font-weight': 700, fill: diff ? (t.includes('SHORT') ? '#fda4af' : '#fde68a') : '#71717a' }, t));
+    y += h;
+  });
+  el(svg, 'text', { ...mono, x: L, y: y + 34, 'font-size': 12, 'font-weight': 700, fill: '#fcd34d', 'letter-spacing': '0.1em' }, 'SAME SALE. SAME TOTAL. DIFFERENT SPLIT.');
+  el(svg, 'text', { ...mono, x: L, y: y + 56, 'font-size': 11, fill: '#71717a', 'letter-spacing': '0.06em' }, 'a journal averages the buys; the tax report keeps each lot and its date');
+})();
+</script>
+</body>
+</html>

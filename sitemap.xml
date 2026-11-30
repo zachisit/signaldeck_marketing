@@ -420,8 +420,15 @@
 
   <url>
     <loc>https://sgnldk.com/blog/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://sgnldk.com/blog/trading-records-tax-season/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.80</priority>
+    <changefreq>monthly</changefreq>
   </url>
 
   <url>
@@ -544,7 +551,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/broker-statement-vs-trading-journal/</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -854,7 +861,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/crypto-trading-journal/</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>

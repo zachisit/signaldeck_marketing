@@ -49,12 +49,12 @@ body { position: relative; }
   [['TRADE', X.tr], ['STRATEGY', X.st], ['STOP', X.sp], ['FEES', X.fe]].forEach(([t, x]) =>
     el(svg, 'text', { ...mono, x, y: TOP, 'font-size': 12, 'font-weight': 700, fill: '#71717a', 'letter-spacing': '0.14em' }, t));
   const rows = [
-    ['#115 CAT · OPEN',     ['Breakout', 'k'], ['540', 'fixed'],      ['$1.00', 'k']],
-    ['#117 XOM · OPEN',     ['Breakout', 'k'], ['156.50', 'asked'],   ['$1.00', 'k']],
-    ['#91 TSLA · CLOSED',   ['Breakout', 'fixed'], ['LOCKED', 'locked'], ['$0.00', 'blank']],
-    ['#97 AAPL · CLOSED',   ['Pullback', 'fixed'], ['LOCKED', 'locked'], ['$0.00', 'blank']],
-    ['#104 GOOGL · CLOSED', ['Pullback', 'fixed'], ['LOCKED', 'locked'], ['$0.00', 'blank']],
-    ['#113 NFLX · CLOSED',  ['—', 'blank'], ['LOCKED', 'locked'],      ['$0.00', 'blank']],
+    ['#352 CAT · OPEN',      ['Breakout', 'k'], ['540', 'fixed'],      ['$1.00', 'k']],
+    ['#354 XOM · OPEN',      ['Breakout', 'k'], ['156.50', 'asked'],   ['$1.00', 'k']],
+    ['#328 TSLA · CLOSED',  ['Breakout', 'fixed'], ['LOCKED', 'locked'], ['$1.00', 'k']],
+    ['#334 AAPL · CLOSED',  ['Pullback', 'fixed'], ['LOCKED', 'locked'], ['$1.00', 'k']],
+    ['#341 GOOGL · CLOSED', ['Pullback', 'fixed'], ['LOCKED', 'locked'], ['$1.00', 'k']],
+    ['#350 NFLX · CLOSED',  ['—', 'blank'], ['LOCKED', 'locked'],      ['$1.00', 'k']],
   ];
   const col = { k: ['#71717a', null], fixed: ['#bfdbfe', '#3b82f6'], asked: ['#fde68a', '#f59e0b'], locked: ['#fda4af', '#f43f5e'], blank: ['#fda4af', null] };
   let y = TOP + 20;
@@ -64,12 +64,12 @@ body { position: relative; }
     cells.forEach(([t, k], i) => {
       const x = [X.st, X.sp, X.fe][i], [fg, bg] = col[k];
       if (bg) el(svg, 'rect', { x: x - 10, y: y + 6, width: (i === 2 ? 110 : 150), height: RH - 16, rx: 6, fill: bg, 'fill-opacity': 0.12, stroke: bg, 'stroke-opacity': 0.5, 'stroke-width': 1, ...(k === 'locked' ? { 'stroke-dasharray': '4 3' } : {}) });
-      el(svg, 'text', { ...mono, x, y: y + RH / 2 + 3, 'font-size': 15, 'font-weight': 700, fill: fg }, (k === 'locked' ? '\u{1F512} ' : '') + t);
+      el(svg, 'text', { ...mono, x, y: y + RH / 2 + 3, 'font-size': 15, 'font-weight': 700, fill: fg }, t);
     });
     y += RH;
   });
-  el(svg, 'text', { ...mono, x: X.tr, y: y + 30, 'font-size': 12, 'font-weight': 700, fill: '#fda4af', 'letter-spacing': '0.1em' }, 'A CLOSED TRADE\'S STOP CAN\'T BE ADDED LATER.');
-  el(svg, 'text', { ...mono, x: X.tr, y: y + 52, 'font-size': 11, fill: '#71717a', 'letter-spacing': '0.06em' }, 'blue: filled from the trader\'s own notes · amber: asked, not guessed');
+  el(svg, 'text', { ...mono, x: X.tr, y: y + 30, 'font-size': 12, 'font-weight': 700, fill: '#fda4af', 'letter-spacing': '0.1em' }, 'ONCE A CLOSED TRADE IS SAVED, ITS STOP IS LOCKED.');
+  el(svg, 'text', { ...mono, x: X.tr, y: y + 52, 'font-size': 11, fill: '#71717a', 'letter-spacing': '0.06em' }, 'blue: filled from the trader\'s notes · amber: asked, not guessed');
 })();
 </script>
 </body>

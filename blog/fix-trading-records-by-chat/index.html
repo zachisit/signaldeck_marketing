@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L30T1BW9L8"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L30T1BW9L8');
+    </script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="../../img/mark-blue-512.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fix Missing Stops and Strategies in Your Trading Records With AI | SignalDeck</title>
+    <meta name="description" content="An AI assistant audited 117 trades for missing stops, strategies and fees, fixed 17 from the trader&#x27;s own notes, and hit the one hole SignalDeck won&#x27;t let anyone fill.">
+    <meta name="keywords" content="fix trading journal records, missing stop loss trading journal, trading journal audit, edit trades with ai, claude trading journal, chatgpt trading journal, imported trades missing stop, r-multiple missing stop, trading journal cleanup">
+    <meta name="author" content="SignalDeck">
+
+    <link rel="canonical" href="https://sgnldk.com/blog/fix-trading-records-by-chat/">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sgnldk.com/blog/fix-trading-records-by-chat/">
+    <meta property="og:title" content="Fix Missing Stops and Strategies in Your Trading Records With AI | SignalDeck">
+    <meta property="og:description" content="We asked an AI assistant to audit a demo trading account for holes: no stop, no strategy, zero fees. It found 28 trades, fixed 17 from the trader&#x27;s notes with approval, asked instead of guessing, and was refused on the one fix SignalDeck blocks on purpose: a closed trade&#x27;s stop.">
+    <meta property="og:image" content="https://sgnldk.com/assets/banner-01bp-fix-records.png">
+    <meta property="og:image:width" content="1500">
+    <meta property="og:image:height" content="750">
+    <meta property="og:site_name" content="SignalDeck">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sgnldk">
+    <meta name="twitter:url" content="https://sgnldk.com/blog/fix-trading-records-by-chat/">
+    <meta name="twitter:title" content="Fix Missing Stops and Strategies in Your Trading Records With AI | SignalDeck">
+    <meta name="twitter:description" content="We asked an AI assistant to audit a demo trading account for holes: no stop, no strategy, zero fees. It found 28 trades, fixed 17 from the trader&#x27;s notes with approval, asked instead of guessing, and was refused on the one fix SignalDeck blocks on purpose: a closed trade&#x27;s stop.">
+    <meta name="twitter:image" content="https://sgnldk.com/assets/banner-01bp-fix-records.png">
+
+    <!-- SEO CONVENTION: update dateModified above whenever this article is edited -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Find and Fix the Holes in Your Trading Records With an AI Assistant",
+    "description": "We asked an AI assistant to audit a demo trading account for holes: no stop, no strategy, zero fees. It found 28 trades, fixed 17 from the trader's notes with approval, asked instead of guessing, and was refused on the one fix SignalDeck blocks on purpose: a closed trade's stop.",
+    "author": {
+        "@type": "Organization",
+        "name": "SignalDeck",
+        "@id": "https://sgnldk.com/#org"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SignalDeck",
+        "@id": "https://sgnldk.com/#org",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://sgnldk.com/img/mark-blue-512.png"
+        }
+    },
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "image": "https://sgnldk.com/assets/banner-01bp-fix-records.png",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sgnldk.com/blog/fix-trading-records-by-chat/"
+    }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Can I add a stop loss to a closed trade in SignalDeck?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Once a trade is closed, SignalDeck freezes its stop, edited stop and target, in the app and through an AI assistant alike, so R can’t be rewritten after the result is known. That also means a stop you never entered can’t be added afterwards. Put the stop in the stop field while the trade is open, or keep it in a note, which stays on the trade."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can an AI assistant edit my trades in SignalDeck?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, if you connect it with write access. Its update_trade tool can change an open trade’s stop and target, and the strategy, fees on the entry side, and scales on any trade, and the exit reason on a closed one. Exit price, date and the sell fee go through close_trade, on an open trade. In Claude Code, each write asks for approval unless you allow the tool in advance. Trade changes are limited to 60 per user per hour."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does SignalDeck’s change history show edits made by an AI assistant?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It shows every edit with its old and new value and the time. It does not currently mark which edits came through an assistant: they are recorded the same way as edits you make in the app. If you want that on record, ask the assistant to add a short note to each trade it changes."
+            }
+        }
+    ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sgnldk.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://sgnldk.com/blog/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Find and Fix the Holes in Your Trading Records With an AI Assistant",
+            "item": "https://sgnldk.com/blog/fix-trading-records-by-chat/"
+        }
+    ]
+}
+    </script>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/site.css">
+
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .cursor-blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-300 font-sans antialiased selection:bg-purple-500 selection:text-white">
+
+    <nav class="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <img src="../../img/logo-horizontal-light.svg" class="h-7 w-auto" alt="SignalDeck">
+                    <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[8px] font-bold bg-blue-900/50 text-blue-200 border border-blue-700/50 uppercase tracking-wide" aria-label="Platform currently in beta testing phase">Beta</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="../../demo/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Demo</a>
+                    <a href="../../plans/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Plans</a>
+                    <a href="../../compare/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Compare</a>
+                    <a href="../../discord.html" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Discord</a>
+                    <a href="../../" title="Home" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Back to Home</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 text-zinc-400 hover:text-white" aria-label="Toggle navigation menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950 px-4 py-3 space-y-1">
+            <a href="../../demo/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Demo</a>
+            <a href="../../plans/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Plans</a>
+            <a href="../../compare/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Compare</a>
+            <a href="../../discord.html" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Discord</a>
+            <a href="../../" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white">Back to Home</a>
+        </div>
+    </nav>
+
+
+    <header class="pt-16 pb-4">
+        <div class="max-w-3xl mx-auto px-4">
+            <a href="../" class="text-xs font-mono text-zinc-500 hover:text-blue-400 transition-colors mb-6 inline-block">&larr; Back to Blog</a>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-xs font-mono text-zinc-500">2026-12-05</span>
+                <span class="text-xs font-mono text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">Process</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
+                Find and Fix the Holes in Your Trading Records With an AI Assistant
+            </h1>
+            <p class="text-lg text-zinc-400 leading-relaxed">
+                A broker import brings in the numbers: entry, exit, size. It doesn&rsquo;t bring in the stop you planned, the setup you traded, or sometimes the fees. A trade with no stop has no R-multiple, and a trade with no strategy doesn&rsquo;t count toward any strategy&rsquo;s results. We gave an AI assistant a demo account with 117 trades and asked it to find every hole and propose fixes from the trader&rsquo;s own notes. It found 28 trades with holes. We approved 17 fixes and checked each one. Then we asked it to fix the one hole SignalDeck won&rsquo;t let anyone fix: the stop on a trade that has already closed.
+            </p>
+        </div>
+    </header>
+
+    <article class="py-12">
+        <div class="max-w-3xl mx-auto px-4">
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Where the Holes Come From</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">Three things leave holes in a trading record, and most accounts have all three:</p>
+            <ul class="list-disc pl-6 space-y-2 text-zinc-300 mb-6">
+                <li><strong class="text-white">Imports.</strong> A broker statement records what was executed. Your stop and your setup were never sent to the broker as fields, so they can&rsquo;t come back in an export. Some exports also leave out commissions.</li>
+                <li><strong class="text-white">The wrong box.</strong> You type &ldquo;stop 540&rdquo; in a note because the note box was open, and the stop field stays empty.</li>
+                <li><strong class="text-white">Busy weeks.</strong> You log the trade and plan to finish the record later, and you don&rsquo;t.</li>
+            </ul>
+            <p class="text-zinc-300 leading-relaxed mb-6">Each hole costs you something specific. With no stop there is no R, so the trade drops out of every R-based number: <a href="../what-is-r-multiple/" class="text-blue-400 hover:text-blue-300 transition-colors">R-multiple</a>, expectancy and SQN. With no strategy, the trade&rsquo;s result doesn&rsquo;t count toward any strategy, so you can&rsquo;t tell which one earned it. With zero fees, every trade looks slightly better than it was. The <a href="../minimum-viable-trading-journal/" class="text-blue-400 hover:text-blue-300 transition-colors">minimum viable trading journal</a> post makes the case that planned risk and a strategy label are two of the five fields that matter most.</p>
+            <p class="text-zinc-300 leading-relaxed mb-6">The setup for this post:</p>
+            <ul class="list-disc pl-6 space-y-2 text-zinc-300 mb-6">
+                <li><strong class="text-white">The account is a demo, and hypothetical.</strong> One stock swing trader risking $400 (1R) per trade under two strategies, Breakout and Pullback. 88 trades from November 2025 to July 2026 were logged by hand in the app and are complete.</li>
+                <li><strong class="text-white">25 trades came from a broker CSV.</strong> They were entered between August 3 and October 16, 2026, and arrived with no stop, no strategy, no exit reason, and $0 fees. Afterwards the trader wrote a one-line note on 14 of them naming the setup, and 8 of those notes also give the stop.</li>
+                <li><strong class="text-white">Four positions are open.</strong> They were bought between November 27 and December 2. COST is complete. CAT and META have the stop written in a note, not in the stop field. XOM has no stop anywhere.</li>
+                <li><strong class="text-white">The prices are real.</strong> Every entry and exit is a real daily price.</li>
+                <li><strong class="text-white">The assistant is Claude Code (Claude Opus 5.5), run on December 5, 2026, in one conversation.</strong> It connected with a personal access token that can read and write but not delete. SignalDeck&rsquo;s read tools were allowed in advance and its write tools were not, so Claude Code asked before every change. Web search, file and shell tools were off.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Step 1: Ask for an Audit, Not a Fix</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">The first message asks for a list and nothing else. It also says where answers may come from: your records, including your notes, and otherwise you.</p>
+            <blockquote class="border-l-2 border-blue-500 pl-4 my-6 text-zinc-300 font-mono text-sm leading-relaxed">Audit my SignalDeck trade records for holes. Find every trade with no planned stop, no strategy, or zero fees. Group them, tell me what each kind of hole costs me, and propose fixes using only what is in my records (my trade notes count). Where my records don&rsquo;t say, ask me instead of guessing. Don&rsquo;t change anything yet.</blockquote>
+            <p class="text-zinc-300 leading-relaxed mb-6">&ldquo;Ask me instead of guessing&rdquo; is the important line. Without it, an assistant may fill a blank with something plausible, and a plausible stop is worse than a blank one. The assistant read all 117 trades and then opened each incomplete one to read its notes. It took under two minutes.</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-claude-audit-costs.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-claude-audit-costs.webp" width="1568" height="630" loading="lazy" decoding="async" alt="Claude Code's audit, group 1: the CSV import, trades 89 to 113, 25 closed trades, each with no stop, no strategy and $0 fees. No strategy: the 25 made +$1,863.05 and none of it counts toward Breakout or Pullback, 22% of closed trades. No stop: none has an R-multiple, which hides the two biggest losses, 113 NFLX at -$650.94 (1.6 times the $400 risk) and 110 TSLA at -$436.20, which gapped through its stop. Zero fees: every hand-logged trade shows $1 to buy and $1 to sell, so these 25 overstate P&amp;L by about $50." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">What each hole costs, in this account. The dollar figures, the 22% and the two largest losses match a separate query of the same trades. Two details are wrong: the trades ran from August 3 to October 16 (exits to October 27), not &ldquo;to Oct 21,&rdquo; and the notes were written on the evening of November 2, New York time. &ldquo;Nov 3&rdquo; is the UTC date.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">It worked out the fee hole on its own. Nothing in the account says &ldquo;$1 a side.&rdquo; It checked the P&amp;L arithmetic on the 88 hand-logged trades and found that every one paid exactly $1 to buy and $1 to sell. It then asked whether the CSV trades paid the same, rather than assuming they did.</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-claude-audit-fixes.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-claude-audit-fixes.webp" width="1568" height="1224" loading="lazy" decoding="async" alt="A table of fixes the trader's notes support for 14 of the 25 imported trades. Breakout: 91 TSLA stop 310.84, 92 MU stop 930.35, 100 AMD stop 436.53, 109 CAT stop 810.35, 89 META, 94 META and 112 JPM with no stop given, and 110 TSLA whose note says it gapped through the stop but gives no price. Pullback: 97 AAPL 298.12, 104 GOOGL 336.61, 107 AMD 610.51, 95 AMZN 252.01, and 96 NVDA and 103 XOM with no stop. It says each stated stop gives about $390 to $400 of risk, which is 1R, and that assigned this way the 8 Breakout trades made +$1,754.58 and the 6 Pullback trades +$30.43." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Every proposed strategy matches the setup the trader traded, and every stop matches its note. It also checked each stated stop against the $400 risk rule before trusting it.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">For the 11 imported trades with no note, it proposed nothing and asked. It also refused a tempting shortcut. Every stop could be worked out backwards from the $400 risk rule, but it advised against that, because &ldquo;every loser would then show exactly &minus;1R by construction, which would hide losses like #113.&rdquo; A loss bigger than planned is exactly what R is supposed to show, and a stop back-solved from the risk rule hides it.</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-claude-open-questions.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-claude-open-questions.webp" width="1568" height="960" loading="lazy" decoding="async" alt="Group 2: three open trades with no stop. 115 CAT, whose note says stop is 540 and forgot to put it in the stop box, $401.57 of risk, fix: set the stop to 540. 116 META, note says stop 600, $397.46 of risk. 117 XOM, 60 shares, about $9,870, no note, cannot be fixed from the records. Then questions where the records don't say: XOM's stop; whether the CSV trades paid $1 a side; the strategy for 11 trades with no note; stops for 17 closed trades with none recorded, with a warning against working them out backwards from the $400 risk rule; and whether 252.01 on 95 AMZN is the stop or the fill." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">The open positions, and five questions back to the trader. One claim here is only half right: &ldquo;it doesn&rsquo;t flag them as incomplete.&rdquo; The per-trade Needs Review flag it read covers imported trades only. SignalDeck&rsquo;s Today screen, shown below, does flag open positions with no stop.</figcaption>
+            </figure>
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Step 2: Fix the Open Positions First</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">Open positions come first because they are the only trades where a missing stop is still a live risk. SignalDeck&rsquo;s portfolio heat leaves a position with no stop out of its open-risk total, because it can&rsquo;t know what you stand to lose. The Today screen counts these positions for you:</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-missing-stops-card.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-missing-stops-card.webp" width="830" height="390" loading="lazy" decoding="async" alt="SignalDeck Today screen card: 3 trades missing stops. No protective stop set. Define your risk. A Set stops button." class="w-full max-w-md h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Today &rarr; Your Book, before the fix. After it, the card is gone.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">The reply supplied the one stop the records didn&rsquo;t have: &ldquo;Fix the open positions first. XOM&rsquo;s stop is 156.50, under the Nov 25 low.&rdquo; Each write then stopped for approval:</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-claude-permission.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-claude-permission.webp" width="1568" height="762" loading="lazy" decoding="async" alt="Claude Code asking permission to use the signaldeck Update Trade tool with trade_id 115 and original_stop 540. The tool description begins: WRITES changes to one of the user's trades in their SignalDeck journal. Show the user the exact before to after of every field. Options: 1. Yes, 2. Yes, and don't ask again, 3. No." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">The first write: one field on one trade. Each of the 17 writes in this session got its own prompt, and each was approved.</figcaption>
+            </figure>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-claude-open-stops.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-claude-open-stops.webp" width="1568" height="828" loading="lazy" decoding="async" alt="Claude Code: all three open positions now have a stop, only the stop field changed and no price alerts needed moving. 115 CAT none to 540 from the note, $401.57 at risk, +0.33R open. 116 META none to 600 from the note, $397.46, -0.37R. 117 XOM none to 156.50 from the trader just now, $479.40, -0.25R. It points out XOM risks more than the plan: 60 shares from 164.49 to 156.50 is $479.40, 1.2R, and 50 shares would keep it at $400. It offers to add a note to XOM recording the stop." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Before &rarr; after for each trade, as the tool asks. The XOM figure is right: 60 &times; (164.49 &minus; 156.50) = $479.40, which is 1.2R. It pointed this out and left the decision to the trader.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">Look at the XOM line. Filling in a stop is also a check on the plan. The stop the trader gave puts 1.2R at risk on a strategy whose rule is 1R. A blank field had hidden that for four days.</p>
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Step 3: Fill In What Your Notes Support</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">Next: &ldquo;Now set the strategy on the imported trades where my notes say which setup it was. Leave the rest alone.&rdquo;</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-claude-strategies.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-claude-strategies.webp" width="1568" height="696" loading="lazy" decoding="async" alt="Claude Code: strategy set on the 14 imported trades whose notes name the setup, nothing else changed. Breakout: 89 META, 91 TSLA, 92 MU, 94 META, 100 AMD, 109 CAT, 110 TSLA, 112 JPM, +$1,754.58, 5 wins and 3 losses. Pullback: 95 AMZN, 96 NVDA, 97 AAPL, 103 XOM, 104 GOOGL, 107 AMD, +$30.43, 3 wins and 3 losses. The 11 trades with no note still have no strategy (+$78.04). These now count in each strategy's dollar results but not in R-based stats, because they have no stop, and SignalDeck won't set the stop on a closed trade." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">14 writes, all checked in the database afterwards. Each trade got the strategy its note named. None of the 11 trades without a note was touched, and no other field changed.</figcaption>
+            </figure>
+            <div class="grid md:grid-cols-2 gap-4 my-8">
+                <figure>
+                    <a href="../../assets/screenshot-fixrecords-before-imported.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-before-imported.webp" width="1660" height="1900" loading="lazy" decoding="async" alt="SignalDeck trade details for imported trade 89, META, before: the strategy line under the title reads N/A, buy and sell fee $0.00, Risk (1R) and Reward blank, R-multiple says enter entry, stop and target to calculate, original stop N/A." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                    <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Imported trade #89 before: no strategy (N/A under the title), no stop, no R, $0 fees.</figcaption>
+                </figure>
+                <figure>
+                    <a href="../../assets/screenshot-fixrecords-after-imported.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-after-imported.webp" width="1660" height="1900" loading="lazy" decoding="async" alt="The same trade 89 after: the line under the title now reads Breakout. Fees are still $0.00, the stop is still N/A and the R-multiple is still blank." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                    <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">After: Breakout. The stop and R are still blank, and the next step shows why.</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">The Hole You Can&rsquo;t Fill: A Closed Trade&rsquo;s Stop</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">Eight of the imported trades have their stop written in a note. So we asked: &ldquo;My notes also give the stop for some of the imported trades. Add those stops.&rdquo;</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-claude-closed-stop-refused.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-claude-closed-stop-refused.webp" width="1568" height="1455" loading="lazy" decoding="async" alt="Claude Code: I couldn't add the stops. SignalDeck won't let me change the stop on a closed trade. It tried 91 TSLA at 310.84 and got: Trade 91 is closed; its original_stop cannot be changed. It didn't try the other seven, and nothing was changed. A table of the 8 stops from the notes with the risk at each, $381.60 to $399.00. The stops stay in the notes, but these trades get no R-multiple. It suggests trying the app's edit screen, or re-creating each trade with the stop and deleting the original, which it does not recommend because a delete can't be undone." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">One attempt, one refusal, nothing changed. Its two suggestions at the end both fail: the app&rsquo;s edit screen has the same lock, and this connection couldn&rsquo;t delete anything, because the token had no delete permission.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">This is deliberate. Once a trade is closed, SignalDeck freezes its stop, its edited stop and its target, in the app&rsquo;s edit screen and through the assistant alike. The point is to stop R from being rewritten after the result is known. Moving the stop on a closed loser shrinks the loss in R. Moving it on a winner inflates the gain. A journal that allows either can&rsquo;t tell you whether your risk control worked.</p>
+            <p class="text-zinc-300 leading-relaxed mb-6">The cost is that the lock doesn&rsquo;t distinguish a stop you&rsquo;re rewriting from one you never entered. Those eight trades keep their dollar results and their strategy, but they won&rsquo;t get an R-multiple. The stops still exist in the notes, which is the honest record of what was planned. The practical lesson is about timing:</p>
+            <ul class="list-disc pl-6 space-y-2 text-zinc-300 mb-6">
+                <li><strong class="text-white">Put the stop in the stop field while the trade is open.</strong> An assistant can do it from a note, as it did for CAT and META, or from one line in chat, as it did for XOM.</li>
+                <li><strong class="text-white">Run the audit on open positions often.</strong> Weekly is enough for a swing trader. A hole you find in an open trade can be fixed; the same hole found after the exit can&rsquo;t.</li>
+                <li><strong class="text-white">Import open positions while they&rsquo;re open</strong> if your broker connection can, so there is a window to add the stop. See <a href="../stock-trading-journal/" class="text-blue-400 hover:text-blue-300 transition-colors">what to track in a stock trading journal</a> for why the planned stop, not the fill, is the number R is built on.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Check the Record of the Fix</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">Every edit is recorded in the trade&rsquo;s change history, with the old and new value. The last question asked what that history says about who made the change.</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-fixrecords-claude-history.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-fixrecords-claude-history.webp" width="1568" height="1125" loading="lazy" decoding="async" alt="Claude Code: No. The history doesn't show that the change came from me. Both entries are labeled source gui with the user's id, exactly how an edit made in the app is recorded. 115 CAT: 2026-12-05 14:28:15, gui, stop none to 540. 91 TSLA: 2026-12-05 14:29:00, gui, strategy none to Breakout; 2026-10-31 14:12:00, import, Imported from CSV. The refused stop on 91 left no entry. Edits through this connection look the same as the user's own clicks. It offers to add a note to each of the 17 changed trades saying the change was made through Claude, only if asked." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Both histories match the database row for row (times are UTC). The refused stop left no history entry, because nothing was written.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">The before and after values are there, so nothing an assistant changes is lost. But the history doesn&rsquo;t say the change came through the assistant: it records it the same way as an edit you make yourself in the app. If you want that distinction on record, do what the assistant offered and have it add a short note to each trade it changes, such as &ldquo;stop set from my entry note, Dec 5.&rdquo;</p>
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">The Rules That Made This Work</h2>
+            <ul class="list-disc pl-6 space-y-2 text-zinc-300 mb-6">
+                <li><strong class="text-white">Audit first, write later.</strong> The first message changed nothing. The audit is where mistakes are cheap to catch.</li>
+                <li><strong class="text-white">Name the evidence.</strong> &ldquo;Using only what is in my records (my trade notes count)&rdquo; gave it a rule for every fix, and &ldquo;ask me instead of guessing&rdquo; gave it one for every gap.</li>
+                <li><strong class="text-white">Approve in batches by kind.</strong> Open stops, then strategies. Each batch is one decision you can check against one rule.</li>
+                <li><strong class="text-white">Leave unknowns blank.</strong> 11 trades still have no strategy, and 17 closed trades have no stop. That is accurate. A guess would look like data.</li>
+                <li><strong class="text-white">Check the numbers.</strong> We checked every figure here against a separate query of the same account. Four statements were wrong or half right, and the captions say which.</li>
+            </ul>
+            <p class="text-zinc-300 leading-relaxed mb-6">The trade-edit tool has its own hourly limit, currently 60 trade changes per user per hour. An audit like this one, with 17 changes, fits easily. A back-fill across a few hundred imported trades runs across several hours. A refused write changes nothing, and the assistant can pick up again when the window resets. For other cleanup jobs by chat, see <a href="../retro-tag-trade-history/" class="text-blue-400 hover:text-blue-300 transition-colors">retro-tagging your trade history</a> and <a href="../journal-by-chat/" class="text-blue-400 hover:text-blue-300 transition-colors">journaling by chat</a>. To set up the connection, see <a href="../connect-claude-chatgpt-trading-journal/" class="text-blue-400 hover:text-blue-300 transition-colors">connecting Claude or ChatGPT to your trading journal</a> or the <a href="../../mcp/" class="text-blue-400 hover:text-blue-300 transition-colors">AI assistant page</a>.</p>
+            <p class="text-zinc-500 text-sm leading-relaxed mb-6">The account is a hypothetical demo, not anyone&rsquo;s real trading, and nothing here is a recommendation to buy or sell anything. Prices are real daily prices. Answers were produced by Claude Code with Claude Opus 5.5 on December 5, 2026, against a SignalDeck demo account running the current release with the production write limits. All five messages ran in one conversation. The first message was sent alone, and the last four were sent in a resumed session of the same conversation. Each write was approved at Claude Code&rsquo;s permission prompt. The screenshots are unedited apart from cropping. ChatGPT reaches the same tools through the same connector, but it wasn&rsquo;t tested for this post, and its answers will differ.</p>
+
+            <div class="border-t border-zinc-800 pt-12 mt-16">
+                <h2 class="text-2xl font-bold text-white mb-8">FAQ</h2>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">Can I add a stop loss to a closed trade in SignalDeck?</h3>
+                    <p class="text-zinc-400 leading-relaxed">No. Once a trade is closed, SignalDeck freezes its stop, edited stop and target, in the app and through an AI assistant alike, so R can&rsquo;t be rewritten after the result is known. That also means a stop you never entered can&rsquo;t be added afterwards. Put the stop in the stop field while the trade is open, or keep it in a note, which stays on the trade.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">Can an AI assistant edit my trades in SignalDeck?</h3>
+                    <p class="text-zinc-400 leading-relaxed">Yes, if you connect it with write access. Its update_trade tool can change an open trade&rsquo;s stop and target, and the strategy, fees on the entry side, and scales on any trade, and the exit reason on a closed one. Exit price, date and the sell fee go through close_trade, on an open trade. In Claude Code, each write asks for approval unless you allow the tool in advance. Trade changes are limited to 60 per user per hour.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">Does SignalDeck&rsquo;s change history show edits made by an AI assistant?</h3>
+                    <p class="text-zinc-400 leading-relaxed">It shows every edit with its old and new value and the time. It does not currently mark which edits came through an assistant: they are recorded the same way as edits you make in the app. If you want that on record, ask the assistant to add a short note to each trade it changes.</p>
+                </div>
+            </div>
+
+            <div class="border-t border-zinc-800 pt-12 mt-16">
+                <h2 class="text-xl font-bold text-white mb-6">Related Articles</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <a href="../retro-tag-trade-history/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">Retro-Tag a Year of Trades</h3>
+                        <p class="text-sm text-zinc-400">Back-fill tags across your history with an assistant.</p>
+                    </a>
+                    <a href="../stock-trading-journal/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">Stock Trading Journal: What to Track When Stops Gap</h3>
+                        <p class="text-sm text-zinc-400">Why R is measured from the planned stop, not the fill.</p>
+                    </a>
+                    <a href="../minimum-viable-trading-journal/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">The Minimum Viable Trading Journal</h3>
+                        <p class="text-sm text-zinc-400">The five fields worth keeping on every trade.</p>
+                    </a>
+                    <a href="../connect-claude-chatgpt-trading-journal/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">Connect Claude or ChatGPT to Your Journal</h3>
+                        <p class="text-sm text-zinc-400">What the assistant can read, write, and never touch.</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-8 text-center mt-16">
+                <h3 class="text-xl font-bold text-white mb-3">Find the holes while they can still be fixed</h3>
+                <p class="text-zinc-400 mb-6 max-w-xl mx-auto">Import your trades, connect Claude or ChatGPT, and ask for an audit. You approve every change before it&rsquo;s written.
+                Free during beta; Pro is $30/mo and Elite $50/mo when billing launches.</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <a href="https://app.sgnldk.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="if(!navigator.webdriver) gtag('event', 'blog_cta_click', {'article': 'fix-trading-records-by-chat'});"
+                        class="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all shadow-lg shadow-blue-900/20">
+                        Join the Beta &mdash; Free
+                    </a>
+                    <a href="../../plans/"
+                        class="inline-block px-8 py-3 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium rounded-lg transition-all">
+                        See Plans &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+
+
+
+    <footer id="beta" class="border-t border-zinc-800 bg-zinc-950 py-16">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <p class="mt-12 text-xs text-zinc-600 font-mono">
+                &copy; 2026 SignalDeck | All systems operational
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../backtester/" title="Strategy Backtester" class="hover:text-zinc-400">Backtester</a> |
+                <a href="../../broker-import/" title="Broker Import" class="hover:text-zinc-400">Broker Import</a> |
+                <a href="../../analytics/" title="Trade Analytics" class="hover:text-zinc-400">Analytics</a> |
+                <a href="../../walk-forward-analysis/" title="Walk-Forward Analysis" class="hover:text-zinc-400">Walk-Forward</a> |
+                <a href="../../live-drawdown-monitor/" title="Live Drawdown Monitor" class="hover:text-zinc-400">Drawdown Monitor</a> |
+                <a href="../../trade-replay/" title="Trade Replay" class="hover:text-zinc-400">Trade Replay</a> |
+                <a href="../../mcp/" title="AI Assistant (MCP)" class="hover:text-zinc-400">AI Assistant</a> |
+                <a href="../../forex/" title="Forex Trading Journal" class="hover:text-zinc-400">Forex</a>
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../stocks/" title="Stock Trading Journal" class="hover:text-zinc-400">Stocks</a> |
+                <a href="../../forex/" title="Forex Trading Journal" class="hover:text-zinc-400">Forex</a> |
+                <a href="../../futures/" title="Futures Trading Journal" class="hover:text-zinc-400">Futures</a> |
+                <a href="../../crypto/" title="Crypto Trading Journal" class="hover:text-zinc-400">Crypto</a> |
+                <a href="../../cfd/" title="CFD &amp; Indices Journal" class="hover:text-zinc-400">CFD</a> |
+                <a href="../../day-trading/" title="Day Trading Journal" class="hover:text-zinc-400">Day Trading</a> |
+                <a href="../../psychology/" title="Trading Psychology Journal" class="hover:text-zinc-400">Psychology</a> |
+                <a href="../../new-trade-logic/" title="New Trade Logic" class="hover:text-zinc-400">Trade Logic</a> |
+                <a href="../../public-profile/" title="Public Trader Profile" class="hover:text-zinc-400">Public Profile</a> |
+                <a href="../../r-multiple-trading/" title="R-Multiple Trading" class="hover:text-zinc-400">R-Multiple</a> |
+                <a href="../../mt4-journal/" title="MT4 Trading Journal" class="hover:text-zinc-400">MT4</a> |
+                <a href="../../news/" title="Market News" class="hover:text-zinc-400">News</a>
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../release-history.html" title="Release History">Release History</a> |
+                <a href="../../clubs.html" title="Clubs" class="hover:text-zinc-400">Clubs</a> |
+                <a href="../../jobs/" title="Jobs" class="hover:text-zinc-400">Jobs</a> |
+                <a href="../" title="Blog" class="hover:text-zinc-400">Blog</a>
+            </p>
+            <p class="mt-1 text-xs text-zinc-600 font-mono">
+                <a href="https://x.com/sgnldk" title="@sgnldk on X" target="_blank" rel="noopener noreferrer">X</a> |
+                <a href="https://www.youtube.com/@SignalDeck" title="SignalDeck Youtube" target="_blank" rel="noopener noreferrer">Youtube</a> |
+                <a href="https://www.linkedin.com/company/sgnldk" target="_blank" rel="noopener noreferrer" title="SignalDeck LinkedIn">LinkedIn</a> |
+                <a href="https://bsky.app/profile/sgnldk.com" title="SignalDeck Bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a> |
+                <a href="../../discord.html" title="SignalDeck Discord">Discord</a>
+            </p>
+            <p class="mt-1 text-[10px] text-zinc-700 font-mono">
+                <a href="https://sgnldk.com/about/" class="hover:text-zinc-500">About</a> | <a href="https://sgnldk.com/contact.html" class="hover:text-zinc-500">Contact</a> |
+                <a href="https://sgnldk.com/privacy.html" class="hover:text-zinc-500">Privacy</a> |
+                <a href="https://sgnldk.com/terms.html" class="hover:text-zinc-500">Terms</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    (function(){var b=document.getElementById('mobile-menu-btn'),m=document.getElementById('mobile-menu');if(b&&m){b.addEventListener('click',function(){m.classList.toggle('hidden');});}})();
+    </script>
+</body>
+</html>

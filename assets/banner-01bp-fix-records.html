@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>SignalDeck — Banner 01-BP · Fix Records</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1500px; height: 750px; overflow: hidden; background: #09090b; }
+body { position: relative; }
+.band-top { position: absolute; top: 0; left: 0; right: 0; height: 125px; background: linear-gradient(to bottom, rgba(168,85,247,0.12) 0%, rgba(59,130,246,0.04) 55%, transparent 100%); }
+.band-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 123px; background: linear-gradient(105deg, #3b82f6 0%, #6366f1 45%, #a855f7 100%); }
+.stage { position: absolute; top: 125px; left: 0; width: 1500px; height: 500px; overflow: hidden; }
+</style>
+</head>
+<body>
+
+  <div class="band-top"></div>
+
+  <div class="stage">
+    <svg id="svg" width="1500" height="500" style="position:absolute;top:0;left:0;"></svg>
+
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,transparent 0%,transparent 58%,rgba(9,9,11,0.55) 70%,rgba(9,9,11,0.97) 84%);pointer-events:none;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(9,9,11,0.5) 0%,transparent 20%,transparent 80%,rgba(9,9,11,0.5) 100%);pointer-events:none;"></div>
+
+    <div style="position:absolute;top:54px;right:68px;text-align:right;z-index:10;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#3b82f6;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:14px;">SignalDeck</div>
+      <div style="font-size:70px;font-weight:900;letter-spacing:-0.038em;line-height:0.95;color:#fff;margin-bottom:14px;">
+        Find the Holes.<br>
+        <span style="background:linear-gradient(95deg,#60a5fa 0%,#a855f7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;">Fix What&rsquo;s Fixable.</span>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#52525b;letter-spacing:0.05em;margin-bottom:7px;">Audit Your Trade Records by Chat</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#3f3f46;letter-spacing:0.04em;">demo account &middot; real prices</div>
+    </div>
+
+    <div style="position:absolute;bottom:26px;right:68px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#27272a;letter-spacing:0.1em;z-index:10;">sgnldk.com</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,#3b82f6,#a855f7);"></div>
+  </div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('svg');
+  function el(p, t, a, txt) { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (txt) e.textContent = txt; p.appendChild(e); return e; }
+  const mono = { 'font-family': 'JetBrains Mono, monospace' };
+  // Rows from the post's demo session. kind: fixed (blue), locked (rose, closed-trade stop), asked (amber), blank (rose dash)
+  const X = { tr: 56, st: 300, sp: 470, fe: 650 }, TOP = 40, RH = 44;
+  [['TRADE', X.tr], ['STRATEGY', X.st], ['STOP', X.sp], ['FEES', X.fe]].forEach(([t, x]) =>
+    el(svg, 'text', { ...mono, x, y: TOP, 'font-size': 12, 'font-weight': 700, fill: '#71717a', 'letter-spacing': '0.14em' }, t));
+  const rows = [
+    ['#115 CAT · OPEN',     ['Breakout', 'k'], ['540', 'fixed'],      ['$1.00', 'k']],
+    ['#117 XOM · OPEN',     ['Breakout', 'k'], ['156.50', 'asked'],   ['$1.00', 'k']],
+    ['#91 TSLA · CLOSED',   ['Breakout', 'fixed'], ['LOCKED', 'locked'], ['$0.00', 'blank']],
+    ['#97 AAPL · CLOSED',   ['Pullback', 'fixed'], ['LOCKED', 'locked'], ['$0.00', 'blank']],
+    ['#104 GOOGL · CLOSED', ['Pullback', 'fixed'], ['LOCKED', 'locked'], ['$0.00', 'blank']],
+    ['#113 NFLX · CLOSED',  ['—', 'blank'], ['LOCKED', 'locked'],      ['$0.00', 'blank']],
+  ];
+  const col = { k: ['#71717a', null], fixed: ['#bfdbfe', '#3b82f6'], asked: ['#fde68a', '#f59e0b'], locked: ['#fda4af', '#f43f5e'], blank: ['#fda4af', null] };
+  let y = TOP + 20;
+  rows.forEach(([lab, ...cells]) => {
+    el(svg, 'line', { x1: X.tr - 14, y1: y + RH - 4, x2: 860, y2: y + RH - 4, stroke: '#27272a', 'stroke-width': 1 });
+    el(svg, 'text', { ...mono, x: X.tr, y: y + RH / 2 + 3, 'font-size': 14, 'font-weight': 700, fill: lab.includes('OPEN') ? '#e4e4e7' : '#a1a1aa' }, lab);
+    cells.forEach(([t, k], i) => {
+      const x = [X.st, X.sp, X.fe][i], [fg, bg] = col[k];
+      if (bg) el(svg, 'rect', { x: x - 10, y: y + 6, width: (i === 2 ? 110 : 150), height: RH - 16, rx: 6, fill: bg, 'fill-opacity': 0.12, stroke: bg, 'stroke-opacity': 0.5, 'stroke-width': 1, ...(k === 'locked' ? { 'stroke-dasharray': '4 3' } : {}) });
+      el(svg, 'text', { ...mono, x, y: y + RH / 2 + 3, 'font-size': 15, 'font-weight': 700, fill: fg }, (k === 'locked' ? '\u{1F512} ' : '') + t);
+    });
+    y += RH;
+  });
+  el(svg, 'text', { ...mono, x: X.tr, y: y + 30, 'font-size': 12, 'font-weight': 700, fill: '#fda4af', 'letter-spacing': '0.1em' }, 'A CLOSED TRADE\'S STOP CAN\'T BE ADDED LATER.');
+  el(svg, 'text', { ...mono, x: X.tr, y: y + 52, 'font-size': 11, fill: '#71717a', 'letter-spacing': '0.06em' }, 'blue: filled from the trader\'s own notes · amber: asked, not guessed');
+})();
+</script>
+</body>
+</html>

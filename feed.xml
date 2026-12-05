@@ -33,6 +33,15 @@
     ================================================================ -->
 
     <item>
+      <title>Find and Fix the Holes in Your Trading Records With an AI Assistant</title>
+      <link>https://sgnldk.com/blog/fix-trading-records-by-chat/</link>
+      <guid isPermaLink="true">https://sgnldk.com/blog/fix-trading-records-by-chat/</guid>
+      <pubDate>Sat, 05 Dec 2026 15:00:00 +0000</pubDate>
+      <description>We asked an AI assistant to audit a trading journal for holes. It found 28 trades missing a stop, strategy or fees, fixed 17 from the trader&apos;s own notes, and asked instead of guessing.</description>
+      <content:encoded>A demo stock account with 117 trades: 25 imported from a broker CSV with no stop, no strategy and $0 fees, and three open positions with no stop. Claude Code (Claude Opus 5.5), connected to SignalDeck, audited every trade without changing anything, then set the stops on the open positions and the strategy on 14 imported trades whose notes named the setup, each write approved. It refused to back-solve stops from the risk rule, and SignalDeck refused the one fix it blocks on purpose: the stop on a closed trade, frozen so R cannot be rewritten after the result. Every figure checked against the database; four statements were wrong or half right, and the post says which.</content:encoded>
+      <enclosure url="https://sgnldk.com/assets/banner-01bp-fix-records.png" length="0" type="image/png"/>
+    </item>
+    <item>
       <title>What Your Trading Records Need Before Tax Season (and What a Journal Can't Do for You)</title>
       <link>https://sgnldk.com/blog/trading-records-tax-season/</link>
       <guid isPermaLink="true">https://sgnldk.com/blog/trading-records-tax-season/</guid>

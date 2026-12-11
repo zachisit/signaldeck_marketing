@@ -33,6 +33,15 @@
     ================================================================ -->
 
     <item>
+      <title>How to Review Your Trades: Why Screenshots and Notes Beat P&amp;L</title>
+      <link>https://sgnldk.com/blog/how-to-review-your-trades/</link>
+      <guid isPermaLink="true">https://sgnldk.com/blog/how-to-review-your-trades/</guid>
+      <pubDate>Fri, 11 Dec 2026 18:00:00 +0000</pubDate>
+      <description>Two wins, two losses, net +$155. The screenshots and notes say one win was a gamble and one loss was the trade to repeat. How to review your trades by process, not P&amp;L.</description>
+      <content:encoded>Four demo swing trades on real prices; three sized for about $1,000 of risk, one (COST) with no stop at entry. By P&amp;L: META and COST won, MSFT and AMD lost. By the entry and exit screenshots and the notes written before, during and after each trade: META was a good win (a plan written the night before, followed to the target), MSFT a good loss (the trader wanted to widen the stop, wrote it down, and did not), COST a bad win (no setup and no stop for six days), and AMD a bad loss (a chased entry and a mental stop moved 60 points, -3.16R). What to capture at each stage, how to run the review, and how SignalDeck stores screenshots, timestamped notes, the original and edited stop, and post-mortem verdicts.</content:encoded>
+      <enclosure url="https://sgnldk.com/assets/banner-01bq-review-grid.png" length="0" type="image/png"/>
+    </item>
+    <item>
       <title>Find and Fix the Holes in Your Trading Records With an AI Assistant</title>
       <link>https://sgnldk.com/blog/fix-trading-records-by-chat/</link>
       <guid isPermaLink="true">https://sgnldk.com/blog/fix-trading-records-by-chat/</guid>

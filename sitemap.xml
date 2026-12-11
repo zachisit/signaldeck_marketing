@@ -420,7 +420,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
@@ -537,7 +537,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/minimum-viable-trading-journal/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -728,7 +728,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/why-win-rate-is-lying/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.80</priority>
   </url>
 
@@ -880,6 +880,13 @@
   <url>
     <loc>https://sgnldk.com/blog/international-stock-trading-journal/</loc>
     <lastmod>2026-11-13</lastmod>
+    <priority>0.80</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://sgnldk.com/blog/how-to-review-your-trades/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>

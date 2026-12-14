@@ -420,7 +420,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.85</priority>
   </url>
 
@@ -509,7 +509,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/stock-trading-journal/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -885,6 +885,13 @@
   </url>
 
   <url>
+    <loc>https://sgnldk.com/blog/journal-that-fills-itself/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.80</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <url>
     <loc>https://sgnldk.com/blog/how-to-review-your-trades/</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.80</priority>
@@ -893,7 +900,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/fix-trading-records-by-chat/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>

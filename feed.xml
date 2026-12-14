@@ -33,6 +33,15 @@
     ================================================================ -->
 
     <item>
+      <title>The Journal That Fills Itself: Broker Import for the Numbers, Chat for Everything Else</title>
+      <link>https://sgnldk.com/blog/journal-that-fills-itself/</link>
+      <guid isPermaLink="true">https://sgnldk.com/blog/journal-that-fills-itself/</guid>
+      <pubDate>Mon, 14 Dec 2026 14:00:00 +0000</pubDate>
+      <description>One chat message filled in a demo week of broker-imported trades: stops, targets, strategy, ratings. Upload links added the charts. Then we forced a broker re-sync, and everything we wrote survived.</description>
+      <content:encoded>Four demo stock trades on real prices (XOM, MU, META, AVGO), passed as simulated broker data through SignalDeck's SnapTrade import code with fills only; no live broker account was connected. One message to Claude Code (Claude Opus 5.5) through SignalDeck's MCP connector filled in what the broker cannot know: stops, 2R targets, strategy, tags, trading style, confidence ratings, exit reasons and notes. It checked the trader's levels against the daily bars first and caught one wrong day, showed every change before writing, asked permission for each write, and re-checked before retrying a failed one. Entry charts went through one-time upload links, never through the chat. Needs Review went from 2 to 0. A forced broker re-import afterward left every journal field in place, and the change history labels each trade-field edit as import or MCP (tags, notes and screenshots are stored separately). Post-mortems stay with the trader.</content:encoded>
+      <enclosure url="https://sgnldk.com/assets/banner-01br-fills-itself.png" length="0" type="image/png"/>
+    </item>
+    <item>
       <title>How to Review Your Trades: Why Screenshots and Notes Beat P&amp;L</title>
       <link>https://sgnldk.com/blog/how-to-review-your-trades/</link>
       <guid isPermaLink="true">https://sgnldk.com/blog/how-to-review-your-trades/</guid>

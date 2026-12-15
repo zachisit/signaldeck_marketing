@@ -144,12 +144,37 @@
 
         <div class="relative border-l border-zinc-800 ml-4 space-y-16">
 
+            <!-- v1.0.154 -->
+            <div class="pl-8 relative" id="v1-0-154">
+                <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-zinc-950"></div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
+                    <h2 class="text-2xl font-bold text-white">v1.0.154-Beta</h2>
+                    <span class="px-2 py-1 rounded text-xs font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">LATEST</span>
+                    <span class="text-sm font-mono text-zinc-500">Dec 14, 2026 8:58PM</span>
+                </div>
+                <div class="space-y-6 text-zinc-400 text-sm leading-relaxed">
+                    <p>A new monthly ETF rotation joins the paper strategies, and the intraday chart keeps up with a change in how prices are timestamped.</p>
+                    <div>
+                        <h4 class="text-white font-bold mb-2">Strategies</h4>
+                        <ul class="list-disc list-outside pl-5 space-y-1">
+                            <li><strong class="text-zinc-200">Pay the Bills (Strongest Two).</strong> A monthly rotation across SPY, QQQ, EFA, EEM and GLD, built by xand6r. At each month end it ranks the five on their 3-, 6- and 12-month total return, keeps only funds above their 200-day average, and holds the top two at 50% each; an empty seat goes to short-term Treasuries (SHY). It runs as a paper forward test, with its first rebalance at the December 31 close.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-2">Fixes</h4>
+                        <ul class="list-disc list-outside pl-5 space-y-1">
+                            <li>On the intraday chart's daily view, bars from December 7 on showed one day early after our price provider changed its timestamps. They now carry the right trading date.</li>
+                            <li>Overnight-session minute and hour bars no longer appear on intraday stock charts, and 4-hour stock bars now start at 04:00 ET.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
             <!-- v1.0.153 -->
             <div class="pl-8 relative" id="v1-0-153">
                 <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-zinc-950"></div>
                 <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
                     <h2 class="text-2xl font-bold text-white">v1.0.153-Beta</h2>
-                    <span class="px-2 py-1 rounded text-xs font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">LATEST</span>
                     <span class="text-sm font-mono text-zinc-500">Dec 13, 2026 9:50PM</span>
                 </div>
                 <div class="space-y-6 text-zinc-400 text-sm leading-relaxed">

@@ -433,7 +433,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/monthly-portfolio-review-ai/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -467,7 +467,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/single-stock-concentration/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -892,6 +892,13 @@
   </url>
 
   <url>
+    <loc>https://sgnldk.com/blog/year-end-review-stock-crypto-holders/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.80</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <url>
     <loc>https://sgnldk.com/blog/how-to-review-your-trades/</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.80</priority>
@@ -904,7 +911,6 @@
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
-
   <url>
     <loc>https://sgnldk.com/public-strategy/</loc>
     <lastmod>2026-12-17</lastmod>
@@ -918,4 +924,5 @@
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
+
 </urlset>

@@ -46,7 +46,7 @@
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"What does a visitor see on a shared strategy page?","acceptedAnswer":{"@type":"Answer","text":"The strategy name, your description, and its basic metrics: trade count, win rate and return on capital, plus drawdown and average R where they are available. Below that is a list of recent closed trades with the symbol, dates, side and percentage result."}},
+    {"@type":"Question","name":"What does a visitor see on a shared strategy page?","acceptedAnswer":{"@type":"Answer","text":"The strategy name, your description, and its basic metrics: trade count, win rate, return on capital and average R, plus max drawdown. Max drawdown is shown as a percentage (the largest drop of the cumulative return line), never in dollars. Below that is a list of recent closed trades with the symbol, dates, side and percentage result."}},
     {"@type":"Question","name":"Does the page show dollar amounts or my account size?","acceptedAnswer":{"@type":"Answer","text":"No. Everything on a shared strategy page is in percentages. Dollar amounts and account sizes are never shown."}},
     {"@type":"Question","name":"Are my strategy rules visible?","acceptedAnswer":{"@type":"Answer","text":"No. Rules, parameters and stop settings are never exposed. Visitors see the results, not how the strategy works, so your edge stays private."}},
     {"@type":"Question","name":"Can I stop sharing?","acceptedAnswer":{"@type":"Answer","text":"Yes, at any time. Turn sharing off and the link stops working. Each link uses an unguessable ID, so a page can't be found by guessing."}},
@@ -176,7 +176,7 @@
 
             <!-- SCREENSHOT: share control -->
             <figure class="mt-12" id="shot-share-control">
-                    <a href="../assets/screenshot-strategy-share-share-panel.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../assets/screenshot-strategy-share-share-panel.webp" width="896" height="106" loading="lazy" decoding="async" alt="The Share publicly panel on a strategy in SignalDeck, switched on. It reads: Anyone with the link can see this strategy's name, description, % metrics and recent closed trades. Below is the public link with an ID and utm_source=signaldeck, a Copy link button, an Open button and a Revoke link control." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                    <a href="../assets/screenshot-strategy-share-share-panel.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../assets/screenshot-strategy-share-share-panel.webp" width="1692" height="446" loading="lazy" decoding="async" alt="The Share publicly panel on a strategy in SignalDeck, switched on. It reads: Anyone with the link can see this strategy's name, description, % metrics and recent closed trades. Below is the public link with an ID and utm_source=signaldeck, a Copy link button, an Open button and a Revoke link control." class="w-full h-auto rounded-xl border border-zinc-800"></a>
                     <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">The Share publicly panel on one of your strategies: switch it on, then copy the link. Revoke link turns it off. Captured on a test environment, so the link points at localhost.</figcaption>
                 </figure>
         </div>
@@ -241,7 +241,7 @@
                     </h2>
                     <ul class="space-y-3 text-zinc-400 leading-relaxed">
                         <li class="flex items-start gap-2"><span class="text-purple-500 font-mono">&gt;</span><span>The strategy's <strong class="text-white">name</strong> and <strong class="text-white">your description</strong> of it.</span></li>
-                        <li class="flex items-start gap-2"><span class="text-purple-500 font-mono">&gt;</span><span><strong class="text-white">Basic metrics:</strong> trade count, win rate and return on capital, plus drawdown and average R where available.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-purple-500 font-mono">&gt;</span><span><strong class="text-white">Basic metrics:</strong> trade count, win rate, return on capital and average R, plus max drawdown as a percentage (the largest drop of the cumulative return line), never in dollars.</span></li>
                         <li class="flex items-start gap-2"><span class="text-purple-500 font-mono">&gt;</span><span><strong class="text-white">Recent closed trades:</strong> symbol, dates, side and percentage result.</span></li>
                         <li class="flex items-start gap-2"><span class="text-purple-500 font-mono">&gt;</span><span>A <strong class="text-white">sign-up button</strong>, for visitors who want a journal of their own.</span></li>
                     </ul>
@@ -255,7 +255,7 @@
                     <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">What a visitor sees, no account needed. The strategy and its eight trades are sample data on a test environment.</figcaption>
                 </figure>
                 <figure class="max-w-[16rem] mx-auto w-full" id="shot-public-mobile">
-                    <a href="../assets/screenshot-strategy-share-mobile.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../assets/screenshot-strategy-share-mobile.webp" width="780" height="2536" loading="lazy" decoding="async" alt="The same public strategy page on a phone: the metric cards stack two by two, and the recent closed trades table shows symbol, side, exit date and percentage result, followed by the Sign Up Free button." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                    <a href="../assets/screenshot-strategy-share-mobile.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../assets/screenshot-strategy-share-mobile.webp" width="780" height="3544" loading="lazy" decoding="async" alt="The same public strategy page on a phone: the metric cards stack two by two, and the recent closed trades table shows symbol, side, exit date and percentage result, followed by the Sign Up Free button." class="w-full h-auto rounded-xl border border-zinc-800"></a>
                     <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">The same page on a phone.</figcaption>
                 </figure>
             </div>
@@ -358,7 +358,7 @@
             <div class="space-y-6">
                 <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-6">
                     <h3 class="text-base font-bold text-white mb-2">What does a visitor see on a shared strategy page?</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed">The strategy name, your description, and its basic metrics: trade count, win rate and return on capital, plus drawdown and average R where they are available. Below that is a list of recent closed trades with the symbol, dates, side and percentage result.</p>
+                    <p class="text-sm text-zinc-400 leading-relaxed">The strategy name, your description, and its basic metrics: trade count, win rate, return on capital and average R, plus max drawdown. Max drawdown is shown as a percentage (the largest drop of the cumulative return line), never in dollars. Below that is a list of recent closed trades with the symbol, dates, side and percentage result.</p>
                 </div>
                 <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-6">
                     <h3 class="text-base font-bold text-white mb-2">Does the page show dollar amounts or my account size?</h3>

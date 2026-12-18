@@ -33,6 +33,15 @@
     ================================================================ -->
 
     <item>
+      <title>The Year-End Review for Stock and Crypto Holders: Five Questions Your Records Should Answer</title>
+      <link>https://sgnldk.com/blog/year-end-review-stock-crypto-holders/</link>
+      <guid isPermaLink="true">https://sgnldk.com/blog/year-end-review-stock-crypto-holders/</guid>
+      <pubDate>Fri, 18 Dec 2026 14:00:00 +0000</pubDate>
+      <description>A demo stock and crypto account lost $9,671 in 2026. Five questions to Claude found why: three chased trades, three overridden stops and fees that ate a crypto strategy. The prompts work on your own records.</description>
+      <content:encoded>A year-end trading review in five questions, asked word for word by Claude Code (Claude Opus 5.5) through SignalDeck's MCP connector with a read-only token, on a demo account built on real as-traded 2026 prices: a breakout swing strategy on US stocks, a crypto swing strategy paying 0.6% a side and two long-term holdings. The dashboard showed 29 closed trades, a 41% win rate and a net loss of $9,671.28. Regrouped by decision, the swing trades that followed their rules made +$7,589.76 over 14 trades, three chased trades sized at about 30% of the account against a 20% cap lost $10,260.51, and three trades held through their stops lost $6,658.96 against $2,831.36 at the stops. Crypto fees of $851.34 turned +$509.77 into -$341.57, about 0.19R a trade against an edge of 0.11R. Every figure was checked against an independent calculation; small slips in the answers are noted.</content:encoded>
+      <enclosure url="https://sgnldk.com/assets/banner-01bs-year-end-review.png" length="0" type="image/png"/>
+    </item>
+    <item>
       <title>The Journal That Fills Itself: Broker Import for the Numbers, Chat for Everything Else</title>
       <link>https://sgnldk.com/blog/journal-that-fills-itself/</link>
       <guid isPermaLink="true">https://sgnldk.com/blog/journal-that-fills-itself/</guid>

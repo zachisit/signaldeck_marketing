@@ -42,6 +42,15 @@
       <enclosure url="https://sgnldk.com/assets/banner-01bs-year-end-review.png" length="0" type="image/png"/>
     </item>
     <item>
+      <title>Share One Strategy, Not Your Account: Public Strategy Pages Are Live in SignalDeck</title>
+      <link>https://sgnldk.com/blog/share-trading-strategy-publicly/</link>
+      <guid isPermaLink="true">https://sgnldk.com/blog/share-trading-strategy-publicly/</guid>
+      <pubDate>Thu, 17 Dec 2026 15:00:00 +0000</pubDate>
+      <description>New in SignalDeck v1.0.156: share one strategy with a public link. Win rate, return on capital and recent trades in percentages. Rules and account size stay private. Free on every plan.</description>
+      <content:encoded>Public strategy pages are live in SignalDeck v1.0.156. Turn on sharing for one strategy you own and copy a revocable public link with an unguessable ID and UTM tags. Anyone can open it without an account and see the strategy name, the owner's description, trade count, win rate, return on capital, drawdown and average R where available, and recent closed trades (symbol, dates, side, percentage result). Everything is in percentages; dollar amounts, account size, rules, parameters and stop settings are never shown. Turn sharing off and the link stops working. Free on every plan. SignalDeck's built-in scanner strategies can be shared publicly by the SignalDeck team.</content:encoded>
+      <enclosure url="https://sgnldk.com/assets/banner-01bb-public-profile.png" length="0" type="image/png"/>
+    </item>
+    <item>
       <title>The Journal That Fills Itself: Broker Import for the Numbers, Chat for Everything Else</title>
       <link>https://sgnldk.com/blog/journal-that-fills-itself/</link>
       <guid isPermaLink="true">https://sgnldk.com/blog/journal-that-fills-itself/</guid>

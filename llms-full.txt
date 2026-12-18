@@ -695,6 +695,11 @@ URL: https://sgnldk.com/public-profile/
 Target queries: verified trading results, public trading profile, share trading performance, trading track record, verified equity curve, trading accountability, trading results not screenshot
 Content: Landing page for SignalDeck's verified public profiles at my.sgnldk.com/u/username. Every account gets a profile showing 11 verified stats: Net P&L, profit factor, average R, max drawdown, win rate, average win/loss, average hold time, equity curve, cumulative R, monthly P&L breakdown, last 20 trades streak. Trade thinking cards and post-mortem completion history also visible. Privacy toggle: hide all dollar amounts while keeping ratios/percentages fully public (win rate, R-multiples, profit factor, max drawdown %, equity curve shape). Profile updates automatically from live journal data — no export or upload step. vs screenshots: verified live data from the journal, full history, filterable 1W → ALL, can't be cherry-picked.
 
+### Public Strategy Pages
+URL: https://sgnldk.com/public-strategy/
+Target queries: share trading strategy, public strategy page, share strategy performance without account size, trading strategy track record link, trading accountability link
+Content: Landing page for SignalDeck's public strategy share pages, live since SignalDeck v1.0.156. A strategy owner turns on sharing for one strategy and gets a public link with an unguessable ID and UTM tags. Anyone can open it without an account. The page shows the strategy name, the owner's description, trade count, win rate, return on capital, and drawdown and average R where available, plus recent closed trades (symbol, dates, side, percentage result). Everything is in percentages: no dollar amounts or account sizes. Rules, parameters and stop settings are never exposed. Sharing is revocable at any time (the link stops working) and free on every plan. Users share strategies they own; SignalDeck's built-in scanner strategies can be shared publicly by the SignalDeck team. The public page has a sign-up button. Differs from the public profile, which covers a whole trading record.
+
 ### About
 URL: https://sgnldk.com/about/
 Target queries: about signaldeck, who makes signaldeck, signaldeck company, signaldeck trading journal company
@@ -767,6 +772,11 @@ Content: Tested workflow for filling in broker-imported trades by chat. A broker
 URL: https://sgnldk.com/blog/year-end-review-stock-crypto-holders/
 Target queries: year end trading review, annual trading review, year end portfolio review, trading journal review questions, did I follow my trading rules, position concentration review, crypto trading fees, claude trading journal, chatgpt trading journal, trading review prompts
 Content: A year-end trading review in five questions, asked word for word by Claude Code (Claude Opus 5.5) through SignalDeck's MCP connector with a read-only token, on a demo account built on real as-traded 2026 prices: a breakout swing strategy on US stocks, a crypto swing strategy paying 0.6% a side and two long-term holdings. The dashboard showed 29 closed trades, a 41% win rate and a net loss of $9,671.28. Regrouped by decision, the swing trades that followed their rules made +$7,589.76 over 14 trades, three chased trades sized at about 30% of the account against a 20% cap lost $10,260.51, and three trades held through their stops lost $6,658.96 against $2,831.36 at the stops. Crypto fees of $851.34 turned +$509.77 into -$341.57, about 0.19R a trade against an edge of 0.11R. Every figure was checked against an independent calculation; small slips in the answers are noted.
+
+### Blog: Share One Strategy, Not Your Account: Public Strategy Pages Are Live in SignalDeck
+URL: https://sgnldk.com/blog/share-trading-strategy-publicly/
+Target queries: share trading strategy, public strategy page, SignalDeck strategy sharing
+Content: Announcement of public strategy pages, live since SignalDeck v1.0.156. Turn on sharing for one strategy you own, copy a revocable link (unguessable ID, UTM tags), and anyone can view it without an account. Visitors see the name, description, trade count, win rate, return on capital, drawdown and average R where available, and recent closed trades in percentages; dollar amounts, account size, rules, parameters and stop settings stay private. Free on every plan; built-in scanner strategies can be shared by the SignalDeck team.
 
 ### Brand Ambassador — PAP€RWORK (@gr3fter)
 URL: https://sgnldk.com/brand_ambassadors/paperwork/

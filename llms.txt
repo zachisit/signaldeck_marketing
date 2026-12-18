@@ -7,6 +7,7 @@
 - [AI Assistant Connector (MCP)](https://sgnldk.com/mcp/): connect Claude or ChatGPT to your journal; 91 tools, five one-command workflows, read/write/delete permissions, every plan
 - [Plans & Pricing](https://sgnldk.com/plans/): Free, Pro ($30/mo), Elite ($50/mo), Futures (invite-only); everything except futures free during beta
 - [Compare](https://sgnldk.com/compare/): SignalDeck vs TraderSync, Edgewonk, TradeZella, Tradervue, TradesViz, Myfxbook
+- [Public Strategy Pages](https://sgnldk.com/public-strategy/): share one strategy with a revocable public link; percentages only, rules private, every plan (live since v1.0.156)
 - [Prop Firm Traders](https://sgnldk.com/prop-firm/): live drawdown headroom and pre-trade risk gate
 - [Strategy Backtester](https://sgnldk.com/backtester/): Walk-Forward Analysis, Monte Carlo, grid-search optimization
 - [Broker Import](https://sgnldk.com/broker-import/): IBKR, cTrader, SnapTrade, CSV (all plans); MT4/MT5 live sync (Elite)
@@ -672,6 +673,10 @@ A: TradesViz is feature-rich with AI Q&A, a free tier, and a rule-based strategy
 - URL: https://sgnldk.com/blog/year-end-review-stock-crypto-holders/
 - Content: A year-end trading review in five questions, asked word for word by Claude Code (Claude Opus 5.5) through SignalDeck's MCP connector with a read-only token, on a demo account built on real as-traded 2026 prices: a breakout swing strategy on US stocks, a crypto swing strategy paying 0.6% a side and two long-term holdings. The dashboard showed 29 closed trades, a 41% win rate and a net loss of $9,671.28. Regrouped by decision, the swing trades that followed their rules made +$7,589.76 over 14 trades, three chased trades sized at about 30% of the account against a 20% cap lost $10,260.51, and three trades held through their stops lost $6,658.96 against $2,831.36 at the stops. Crypto fees of $851.34 turned +$509.77 into -$341.57, about 0.19R a trade against an edge of 0.11R. Every figure was checked against an independent calculation; small slips in the answers are noted.
 
+### Blog: Share One Strategy, Not Your Account: Public Strategy Pages Are Live in SignalDeck
+- URL: https://sgnldk.com/blog/share-trading-strategy-publicly/
+- Content: Announcement of public strategy pages, live since SignalDeck v1.0.156. Turn on sharing for one strategy you own, copy a revocable link (unguessable ID, UTM tags), and anyone can view it without an account. Visitors see the name, description, trade count, win rate, return on capital, drawdown and average R where available, and recent closed trades in percentages; dollar amounts, account size, rules, parameters and stop settings stay private. Free on every plan; built-in scanner strategies can be shared by the SignalDeck team. Target queries: share trading strategy, public strategy page, SignalDeck strategy sharing.
+
 ### Brand Ambassador — PAP€RWORK (@gr3fter)
 - URL: https://sgnldk.com/brand_ambassadors/paperwork/
 - Content: Brand ambassador landing page for @gr3fter (PAP€RWORK), a CFD and index trader who trades NQ (NAS100) and Gold (XAUUSD) using logic, price action, and patience-based entries. Page highlights SignalDeck's native support for gr3fter's instruments (XAUUSD, NAS100, FX), the Post Mortem protocol mapped to their "sit on your hands" discipline philosophy, SQN edge validation, and prop firm challenge tracking. Referral code: PAPERWORK. Targets CFD traders, Gold/NQ traders, and prop firm traders who follow gr3fter on X.
@@ -687,6 +692,10 @@ A: TradesViz is feature-rich with AI Q&A, a free tier, and a rule-based strategy
 ### Verified Public Trading Profile
 - URL: https://sgnldk.com/public-profile/
 - Content: Landing page for SignalDeck's verified public trading profiles at my.sgnldk.com/u/username. Every account gets a public profile showing 11 verified stats (Net P&L, profit factor, average R, max drawdown, win rate, avg win/loss, avg hold time), equity curve, cumulative R chart, monthly P&L, last 20 trades streak, trade thinking cards, and post-mortem completion history. Privacy toggle hides dollar amounts while keeping all ratios and percentages public (win rate, R-multiples, profit factor, max drawdown %). Profiles update automatically from live journal data — no export or upload step. Differentiator vs screenshots: verified live data, full history, not cherry-picked. Target queries: verified trading results, public trading profile, share trading performance, trading track record verification, verified equity curve, trading accountability public.
+
+### Public Strategy Pages
+- URL: https://sgnldk.com/public-strategy/
+- Content: Landing page for SignalDeck's public strategy share pages, live since SignalDeck v1.0.156. A strategy owner turns on sharing for one strategy and gets a public link with an unguessable ID and UTM tags. Anyone can open it without an account. The page shows the strategy name, the owner's description, trade count, win rate, return on capital, and drawdown and average R where available, plus recent closed trades (symbol, dates, side, percentage result). Everything is in percentages: no dollar amounts or account sizes. Rules, parameters and stop settings are never exposed. Sharing is revocable at any time (the link stops working) and free on every plan. Users share strategies they own; SignalDeck's built-in scanner strategies can be shared publicly by the SignalDeck team. The public page has a sign-up button. Differs from the public profile, which covers a whole trading record. Target queries: share trading strategy, public strategy page, share strategy performance without account size, trading strategy track record link, trading accountability link.
 
 ### Discord Community
 - URL: https://sgnldk.com/discord.html

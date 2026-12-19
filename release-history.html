@@ -144,12 +144,50 @@
 
         <div class="relative border-l border-zinc-800 ml-4 space-y-16">
 
+            <!-- v1.0.157 -->
+            <div class="pl-8 relative" id="v1-0-157">
+                <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-zinc-950"></div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
+                    <h2 class="text-2xl font-bold text-white">v1.0.157-Beta</h2>
+                    <span class="px-2 py-1 rounded text-xs font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">LATEST</span>
+                    <span class="text-sm font-mono text-zinc-500">Dec 19, 2026 9:38AM</span>
+                </div>
+                <div class="space-y-6 text-zinc-400 text-sm leading-relaxed">
+                    <p>Public strategy pages get short links and a much fuller picture of how a strategy performs, plus more accurate risk numbers and a round of reliability work under the hood.</p>
+                    <div>
+                        <h4 class="text-white font-bold mb-2">Public strategy pages</h4>
+                        <ul class="list-disc list-outside pl-5 space-y-1">
+                            <li><strong class="text-zinc-200">Short links.</strong> Every shared strategy now has a short link, <code>app.sgnldk.com/s/your-strategy</code>, that is easy to paste into a post or a message. Older links keep working.</li>
+                            <li><strong class="text-zinc-200">More stats.</strong> The page now shows profit factor, expectancy, average win and loss, return against SPY, Sharpe and Sortino, drawdown length, longest losing streak, average holding time, time in the market, the long/short split, a monthly returns grid and a sector mix. On a phone the extra stats sit behind a "More stats" button.</li>
+                            <li><strong class="text-zinc-200">Open and closed trades side by side.</strong> Open positions now appear next to recent closed trades, on a wider page. Still percentages only: no dollar amounts, sizes, stops or notes.</li>
+                            <li>A link to a strategy that is no longer shared now says so plainly, and a link that was replaced by a new one says it is no longer active.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-2">Risk and imports</h4>
+                        <ul class="list-disc list-outside pl-5 space-y-1">
+                            <li>A position whose stop has been trailed past the entry now counts as zero open risk in Portfolio Heat and the risk checks.</li>
+                            <li>Live R and the close-trade preview measure against your initial stop, not a trailed one.</li>
+                            <li>The trade CSV export now returns exactly the trades you see in Trade History.</li>
+                            <li>SnapTrade forex imports now record lot size and pip value correctly, and editing a forex lot size in an MT5 or SnapTrade import preview rescales the pip value and P&amp;L to match.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-2">Fixes</h4>
+                        <ul class="list-disc list-outside pl-5 space-y-1">
+                            <li>Broker connection names with symbols like &amp; or &lt; now display exactly as typed.</li>
+                            <li>A screenshot file name with an apostrophe now shows correctly while it uploads.</li>
+                            <li>Lots of behind-the-scenes cleanup so the app behaves the same everywhere and keeps working reliably.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
             <!-- v1.0.156 -->
             <div class="pl-8 relative" id="v1-0-156">
                 <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-zinc-950"></div>
                 <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
                     <h2 class="text-2xl font-bold text-white">v1.0.156-Beta</h2>
-                    <span class="px-2 py-1 rounded text-xs font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">LATEST</span>
                     <span class="text-sm font-mono text-zinc-500">Dec 17, 2026 10:28PM</span>
                 </div>
                 <div class="space-y-6 text-zinc-400 text-sm leading-relaxed">

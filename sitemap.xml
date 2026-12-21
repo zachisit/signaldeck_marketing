@@ -867,7 +867,7 @@
   </url>
   <url>
     <loc>https://sgnldk.com/blog/connect-claude-chatgpt-trading-journal/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -886,7 +886,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/journal-that-fills-itself/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -894,6 +894,13 @@
   <url>
     <loc>https://sgnldk.com/blog/year-end-review-stock-crypto-holders/</loc>
     <lastmod>2026-12-18</lastmod>
+    <priority>0.80</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://sgnldk.com/blog/log-trade-with-claude/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>

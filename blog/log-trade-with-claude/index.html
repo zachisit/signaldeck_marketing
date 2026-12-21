@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L30T1BW9L8"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L30T1BW9L8');
+    </script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="../../img/mark-blue-512.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log Trades With AI: Tell Claude What You Bought, It Logs the Trade | SignalDeck</title>
+    <meta name="description" content="Tell Claude what you bought and it logs the trade in SignalDeck: it shows the exact trade first, checks it against your strategy, asks for a missing stop and waits for your OK. Tested on a demo account.">
+    <meta name="keywords" content="log trades with ai, add trade chatgpt, log trade claude, ai trading journal, trading journal chat, claude trading journal, mcp trading journal, log a trade by voice, trading journal duplicate trades">
+    <meta name="author" content="SignalDeck">
+
+    <link rel="canonical" href="https://sgnldk.com/blog/log-trade-with-claude/">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sgnldk.com/blog/log-trade-with-claude/">
+    <meta property="og:title" content="Log a Trade by Telling Claude What You Did | SignalDeck">
+    <meta property="og:description" content="One sentence about an AMD trade became a logged trade with a $768 risk, after Claude checked it against the strategy&#x27;s $750 limit and waited for approval. What happens when the stop is missing, and when a broker syncs later.">
+    <meta property="og:image" content="https://sgnldk.com/assets/banner-01bt-log-trade.png">
+    <meta property="og:image:width" content="1500">
+    <meta property="og:image:height" content="750">
+    <meta property="og:site_name" content="SignalDeck">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sgnldk">
+    <meta name="twitter:url" content="https://sgnldk.com/blog/log-trade-with-claude/">
+    <meta name="twitter:title" content="Log a Trade by Telling Claude What You Did | SignalDeck">
+    <meta name="twitter:description" content="One sentence about an AMD trade became a logged trade with a $768 risk, after Claude checked it against the strategy&#x27;s $750 limit and waited for approval. What happens when the stop is missing, and when a broker syncs later.">
+    <meta name="twitter:image" content="https://sgnldk.com/assets/banner-01bt-log-trade.png">
+
+    <!-- SEO CONVENTION: update dateModified above whenever this article is edited -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Log a Trade by Telling Claude What You Did",
+    "description": "Tested walkthrough of logging trades in SignalDeck by telling Claude Code what you did, through SignalDeck's MCP connector with a write-enabled token, on a demo account with real December 18, 2026 prices: the assistant checks the entry and stop against price bars and the size against the strategy's risk limit, shows the exact trade, writes it only after approval, asks for a missing stop, and the post explains why a later broker sync duplicates a chat-logged trade.",
+    "author": {
+        "@type": "Organization",
+        "name": "SignalDeck",
+        "@id": "https://sgnldk.com/#org"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SignalDeck",
+        "@id": "https://sgnldk.com/#org",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://sgnldk.com/img/mark-blue-512.png"
+        }
+    },
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "image": "https://sgnldk.com/assets/banner-01bt-log-trade.png",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sgnldk.com/blog/log-trade-with-claude/"
+    }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Can Claude log a trade in my trading journal?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, with SignalDeck's connector and a token that allows writing. You describe the trade in plain words, Claude shows the exact trade it will create, and it writes it only after you approve. In our test, Claude Code also checked the entry and stop against real price bars and the size against the strategy's risk limit before asking."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What does it need to log a trade?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The symbol, side, entry date, price and size, plus a strategy and a trading style, which SignalDeck requires on every trade. The stop is optional to the tool but it is the number your risk and R-multiple are measured from, so a good assistant asks for it. A target, tags and the entry time are optional."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does it ask for a stop?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Because risk is measured from it. One R is the distance from entry to the original stop times the size, and every later result is counted in R. A trade logged without a stop cannot show its risk or R-multiple, and SignalDeck will not let you change a closed trade's stop later (it can set a missing one once). Give it at entry."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "If my broker is connected, will a trade I logged by chat be imported a second time?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It can be. A broker sync matches trades by the broker's own trade id, and a trade you logged by chat has none, so the sync adds its own copy. A CSV import is different: it skips a row with the same symbol, entry date, entry price and side. If an account is connected, let the sync bring in the fills and use chat to fill in the stop, strategy and notes instead."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is the connector free, and is it safe to give it write access?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The connector is on every SignalDeck plan, including Free; Pro and Elite are free during beta. Write access is a separate scope you grant on the token. The tool tells the assistant to show every value and get your confirmation before writing, Claude Code adds its own permission prompt, and a read-only token cannot write at all."
+            }
+        }
+    ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sgnldk.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://sgnldk.com/blog/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Log a Trade by Telling Claude What You Did",
+            "item": "https://sgnldk.com/blog/log-trade-with-claude/"
+        }
+    ]
+}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/site.css">
+
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .cursor-blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-300 font-sans antialiased selection:bg-purple-500 selection:text-white">
+
+    <nav class="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <img src="../../img/logo-horizontal-light.svg" class="h-7 w-auto" alt="SignalDeck">
+                    <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[8px] font-bold bg-blue-900/50 text-blue-200 border border-blue-700/50 uppercase tracking-wide" aria-label="Platform currently in beta testing phase">Beta</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="../../demo/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Demo</a>
+                    <a href="../../plans/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Plans</a>
+                    <a href="../../compare/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Compare</a>
+                    <a href="../../discord.html" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Discord</a>
+                    <a href="../../" title="Home" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Back to Home</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 text-zinc-400 hover:text-white" aria-label="Toggle navigation menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950 px-4 py-3 space-y-1">
+            <a href="../../demo/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Demo</a>
+            <a href="../../plans/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Plans</a>
+            <a href="../../compare/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Compare</a>
+            <a href="../../discord.html" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Discord</a>
+            <a href="../../" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white">Back to Home</a>
+        </div>
+    </nav>
+
+    <header class="pt-16 pb-4">
+        <div class="max-w-3xl mx-auto px-4">
+            <a href="../" class="text-xs font-mono text-zinc-500 hover:text-blue-400 transition-colors mb-6 inline-block">&larr; Back to Blog</a>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-xs font-mono text-zinc-500">2026-12-21</span>
+                <span class="text-xs font-mono text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">Product</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
+                Log a Trade by Telling Claude What You Did
+            </h1>
+            <p class="text-lg text-zinc-400 leading-relaxed">
+                Logging a trade is the step most journals lose. The fill is in your broker, the reason is in your head, and the form takes two minutes you do not have. This post tests the shortcut: telling Claude what you did, in one sentence, and letting it fill in the trade. We gave Claude Code write access to a demo SignalDeck account through the MCP connector and logged two real breakouts from Friday, December 18. One message had everything; one was missing the stop. Then we asked what happens when a broker sync brings the same trade in later.
+            </p>
+        </div>
+    </header>
+
+    <article class="py-12">
+        <div class="max-w-3xl mx-auto px-4">
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">The Sentence</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">The demo account is a $50,000 swing account with a <strong class="text-white">Breakout</strong> strategy whose notes say: buy when price trades through the prior day's high, stop under the current day's low, risk at most 1.5% of the account ($750). On Friday, AMD traded through Thursday's 509.38 high late in the morning. The message to Claude:</p>
+            <div class="bg-zinc-900 border border-blue-500/30 rounded-xl p-5 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mb-2">The prompt</div>
+                <p class="text-zinc-200 leading-relaxed font-mono text-sm">Log a trade for me: bought 40 AMD on Friday at 510.20, 11:52 in the morning, when it broke Thursday&#x27;s high. Stop 491, just under Friday&#x27;s low. It&#x27;s my breakout setup, tag it A+ Setup. Show me exactly what you&#x27;ll create before you create anything.</p>
+            </div>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-logtrade-04-l1-proposal.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-logtrade-04-l1-proposal.webp" width="1624" height="1772" loading="lazy" decoding="async" alt="Claude Code reply: it checked the entry and stop against daily bars (Thursday high 509.38, Friday low 491.23), then showed the trade it would create (AMD long, 40 shares at 510.20 on 2026-12-18 at 11:52, stop 491.00, no target, Breakout strategy, Swing style, default broker), a second step to tag it A+ Setup, and two checks: the $768 risk is $18 over the strategy&#x27;s $750 limit, and the entry time is assumed to be Eastern." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Nothing written yet. Claude shows the exact trade, the tag as a separate step, and two things to check first.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">Three things in that reply did work the form would not have done:</p>
+            <ul class="list-disc pl-6 space-y-2 text-zinc-300 mb-6">
+                <li><strong class="text-white">It checked the story against the prices.</strong> It pulled AMD's daily bars, confirmed Thursday's high was 509.38 and Friday's low 491.23, and said the fill and the stop fit the strategy's rule.</li>
+                <li><strong class="text-white">It resolved the names.</strong> "My breakout setup" became the Breakout strategy, "A+ Setup" the existing tag, and the trading style came from the strategy's notes. SignalDeck requires a strategy and a style on every trade, so this matters.</li>
+                <li><strong class="text-white">It checked the size against the rule.</strong> (510.20 &minus; 491.00) &times; 40 = $768, which is $18 over the $750 limit in the strategy notes. It said what 39 shares would risk, and that it would log what was actually bought unless told otherwise. That is the right default: a journal records what happened.</li>
+            </ul>
+            <p class="text-zinc-300 leading-relaxed mb-6">The prompt asked to see the trade before anything was written, but it did not have to: the connector's own instructions tell the assistant to show every value it will send and get the user's confirmation before creating a trade.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">The Approval</h2>
+            <div class="bg-zinc-900 border border-blue-500/30 rounded-xl p-5 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mb-2">The prompt</div>
+                <p class="text-zinc-200 leading-relaxed font-mono text-sm">Looks right, go ahead.</p>
+            </div>
+            <p class="text-zinc-300 leading-relaxed mb-6">Claude Code then asked a second time, at the tool level, with the exact values it was about to send:</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-logtrade-05-l2-permission.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-logtrade-05-l2-permission.webp" width="1624" height="1046" loading="lazy" decoding="async" alt="Claude Code permission prompt for the SignalDeck Create Trade tool, listing symbol AMD, side LONG, entry date 2026-12-18, entry time 11:52, entry price 510.2, shares 40, original stop 491, strategy id 1, trading style Swing, broker id 3, instrument type stock, with options Yes, Yes and don&#x27;t ask again, or No." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Claude Code's own permission prompt. Every value is visible before the write. The tag was a second write with its own prompt.</figcaption>
+            </figure>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-logtrade-06-l2-created.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-logtrade-06-l2-created.webp" width="1624" height="386" loading="lazy" decoding="async" alt="Claude Code reply: trade number 1 logged and tagged, AMD long 40 shares at 510.20, stop 491.00, no target, Breakout strategy, Swing, A+ Setup tag. It adds that SignalDeck left the risk fields blank and that by its math the risk is $768." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Logged, with a link to the trade. The last paragraph is wrong; see below.</figcaption>
+            </figure>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Where the Risk Shows Up</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">Claude's last paragraph says SignalDeck left the trade's risk blank. The trade page says otherwise:</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-logtrade-03-amd-in-app.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-logtrade-03-amd-in-app.webp" width="2560" height="2000" loading="lazy" decoding="async" alt="SignalDeck trade details for AMD: Breakout strategy, A+ Setup tag, entry Dec 18 2026 11:52 AM at $510.20, 40 shares, planned risk 1R $768.00, original stop $491.00, 1.5R breakeven $539.00, current price $509.79 for an R-multiple of minus 0.02R, trading style Swing, entry method Manual." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">The AMD trade in SignalDeck, opened Monday morning: risk (1R) $768.00 from the stop, the 1.5R breakeven level, and the live R-multiple.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">The risk is computed from the stop, as it is for any stock trade entered by hand. What Claude read was two fields that do not mean what it assumed: the stored dollar-risk field is filled in by the forex and CFD broker imports, and the field it called the risk unit is the open trade's current R-multiple (&minus;0.02R here, with AMD 41 cents under the entry in Monday's pre-market). The dollar figure it gave, $768, was right. This is the kind of slip worth knowing about: the assistant's arithmetic was correct and its reading of the product was not, so check the trade in the app once after logging it.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">When the Stop Is Missing</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">The second trade was META, which traded through Thursday's 712.45 high a few minutes after Friday's open. This time the message left the stop out:</p>
+            <div class="bg-zinc-900 border border-blue-500/30 rounded-xl p-5 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mb-2">The prompt</div>
+                <p class="text-zinc-200 leading-relaxed font-mono text-sm">Also bought 25 META on Friday at 713.40, 9:48 in the morning, same breakout setup. Log that one too.</p>
+            </div>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-logtrade-07-l3-asks-stop.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-logtrade-07-l3-asks-stop.webp" width="1624" height="1673" loading="lazy" decoding="async" alt="Claude Code reply: META&#x27;s entry fits the Breakout rule (Thursday high 712.45; 713.40 at 9:48 is a clean break). A draft trade with the original stop shown as a question mark. It asks for the stop, notes the rule puts it under Friday&#x27;s low of 706.70 set in the opening bar, says a 706.50 stop would risk $172.50, and asks whether to add the A+ Setup tag." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">No write. Claude asks for the stop, suggests where the strategy's rule would put it, and asks about the tag instead of assuming.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">This is the behavior to want. The stop is optional to the tool, but it is the number the trade's risk and every later R-multiple are measured from, and a closed trade's stop cannot be changed afterward (SignalDeck lets you set a missing one once, and marks it as entered after the close). Claude asked for it, explained it with the strategy's own rule, and did not carry the A+ Setup tag over from the first trade just because the setup was the same.</p>
+            <div class="bg-zinc-900 border border-blue-500/30 rounded-xl p-5 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mb-2">The prompt</div>
+                <p class="text-zinc-200 leading-relaxed font-mono text-sm">Stop is 706.50, under Friday&#x27;s opening low. Go ahead.</p>
+            </div>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-logtrade-08-l4-created.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-logtrade-08-l4-created.webp" width="1624" height="584" loading="lazy" decoding="async" alt="Claude Code reply: META logged as trade number 2, 25 shares at 713.40 at 09:48, stop 706.50 risking $172.50, Breakout, Swing, no tags yet, and a question whether to add A+ Setup. It repeats the incorrect note that the risk fields were left blank." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Logged after the stop was given. It still asks about the tag, and repeats the same misreading of the risk fields.</figcaption>
+            </figure>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">The Duplicate Question</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">A trade logged by chat is a manual trade. If the same account is later connected to a broker, what happens on the first sync?</p>
+            <div class="bg-zinc-900 border border-blue-500/30 rounded-xl p-5 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mb-2">The prompt</div>
+                <p class="text-zinc-200 leading-relaxed font-mono text-sm">If I connect my Schwab account to SignalDeck later, will its sync bring these two trades in a second time?</p>
+            </div>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-logtrade-09-l5-duplicates.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-logtrade-09-l5-duplicates.webp" width="1624" height="947" loading="lazy" decoding="async" alt="Claude Code reply: it cannot say for sure, because nothing its tools show says whether a broker sync checks for trades logged by hand; a sync would most likely add its own copies; check after the first sync and, if both copies appear, keep one after moving over any details only one copy has, confirming each deletion because a deleted trade cannot be restored." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Claude does not know, says so, and does not guess a yes or no.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">That is an honest answer, and the right one from where Claude sits. We checked SignalDeck's import code to settle it:</p>
+            <ul class="list-disc pl-6 space-y-2 text-zinc-300 mb-6">
+                <li><strong class="text-white">A broker sync will add a second copy.</strong> Broker connections match each trade on the broker's own trade id. A trade logged by chat has none, so the sync does not see it as the same trade.</li>
+                <li><strong class="text-white">A CSV import will skip it</strong> if the file's row has the same symbol, entry date, entry price and side as the trade already in the journal.</li>
+            </ul>
+            <p class="text-zinc-300 leading-relaxed mb-6">So pick one route per account. For an account with a broker connection, let the sync bring in the fills and use chat for what the broker cannot know: the stop, the strategy, the tags and the notes. That workflow is in <a href="../journal-that-fills-itself/" class="text-blue-400 hover:underline">The Journal That Fills Itself</a>. Logging by chat is for accounts that are not connected. If you end up with two copies, Claude's suggestion is the right one: move anything only one copy has onto the other, then delete the extra, one confirmed deletion at a time.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Try It</h2>
+            <ol class="list-decimal pl-6 space-y-2 text-zinc-300 mb-6">
+                <li><strong class="text-white">Write the rule into the strategy.</strong> Claude checked the stop placement and the $750 limit because the Breakout strategy's notes said what they were.</li>
+                <li><strong class="text-white">Connect with a token that can write.</strong> See <a href="../connect-claude-chatgpt-trading-journal/" class="text-blue-400 hover:underline">connecting Claude to your journal</a>. A read-only token is enough for reviews, not for logging.</li>
+                <li><strong class="text-white">Say the trade the way you would tell a friend:</strong> what, how many, the price and time, the stop and the reason. Add "show me before you create it" if you like; it should anyway.</li>
+                <li><strong class="text-white">Read the draft, then approve.</strong> Check the date, the size and the stop. Those three decide your <a href="../what-is-r-multiple/" class="text-blue-400 hover:underline">R</a>.</li>
+                <li><strong class="text-white">Open the trade once</strong> from the link it gives you, and check the risk the app shows.</li>
+            </ol>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Caveats</h2>
+            <ul class="list-disc pl-6 space-y-2 text-zinc-300 mb-6">
+                <li><strong class="text-white">A demo account, real prices.</strong> The two trades were not traded by anyone. Each fill is inside a real 5-minute bar from Friday, December 18, 2026 (Polygon, as traded), and the stops sit under that day's real lows. The trades were logged by chat on Monday, December 21, which is when the screenshots were taken; the current price on the trade page is a Monday pre-market quote.</li>
+                <li><strong class="text-white">One assistant, one run.</strong> This was Claude Code with Claude Opus 5.5 in its default permission mode, so every write raised a prompt. Claude on the web uses the same connector and tools with its own approval screen. ChatGPT can connect to the same server, but it was not tested for this post.</li>
+                <li><strong class="text-white">Approvals are yours.</strong> In this run, every write followed a message that said to go ahead. A write prompt that appears without one is a prompt to answer No.</li>
+                <li><strong class="text-white">Plans.</strong> The connector is on every plan, including Free. Pro and Elite are free during beta.</li>
+            </ul>
+
+            <div class="border-t border-zinc-800 pt-12 mt-16">
+                <h2 class="text-2xl font-bold text-white mb-8">Frequently Asked Questions</h2>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">Can Claude log a trade in my trading journal?</h3>
+                    <p class="text-zinc-400 leading-relaxed">Yes, with SignalDeck&#x27;s connector and a token that allows writing. You describe the trade in plain words, Claude shows the exact trade it will create, and it writes it only after you approve. In our test, Claude Code also checked the entry and stop against real price bars and the size against the strategy&#x27;s risk limit before asking.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">What does it need to log a trade?</h3>
+                    <p class="text-zinc-400 leading-relaxed">The symbol, side, entry date, price and size, plus a strategy and a trading style, which SignalDeck requires on every trade. The stop is optional to the tool but it is the number your risk and R-multiple are measured from, so a good assistant asks for it. A target, tags and the entry time are optional.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">Why does it ask for a stop?</h3>
+                    <p class="text-zinc-400 leading-relaxed">Because risk is measured from it. One R is the distance from entry to the original stop times the size, and every later result is counted in R. A trade logged without a stop cannot show its risk or R-multiple, and SignalDeck will not let you change a closed trade&#x27;s stop later (it can set a missing one once). Give it at entry.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">If my broker is connected, will a trade I logged by chat be imported a second time?</h3>
+                    <p class="text-zinc-400 leading-relaxed">It can be. A broker sync matches trades by the broker&#x27;s own trade id, and a trade you logged by chat has none, so the sync adds its own copy. A CSV import is different: it skips a row with the same symbol, entry date, entry price and side. If an account is connected, let the sync bring in the fills and use chat to fill in the stop, strategy and notes instead.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">Is the connector free, and is it safe to give it write access?</h3>
+                    <p class="text-zinc-400 leading-relaxed">The connector is on every SignalDeck plan, including Free; Pro and Elite are free during beta. Write access is a separate scope you grant on the token. The tool tells the assistant to show every value and get your confirmation before writing, Claude Code adds its own permission prompt, and a read-only token cannot write at all.</p>
+                </div>
+            </div>
+            <div class="border-t border-zinc-800 pt-12 mt-16">
+                <h2 class="text-xl font-bold text-white mb-6">Related Articles</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <a href="../journal-that-fills-itself/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">The Journal That Fills Itself</h3>
+                        <p class="text-sm text-zinc-400">For connected accounts: let the broker bring the fills, then fill in the rest by chat.</p>
+                    </a>
+                    <a href="../connect-claude-chatgpt-trading-journal/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">Connect Claude or ChatGPT to Your Journal</h3>
+                        <p class="text-sm text-zinc-400">What the assistant can read, write, and never touch.</p>
+                    </a>
+                    <a href="../what-is-r-multiple/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">What Is R-Multiple in Trading?</h3>
+                        <p class="text-sm text-zinc-400">Why the stop you give at entry decides how every result is counted.</p>
+                    </a>
+                    <a href="../journal-by-chat/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">The Trading Journal You’ll Actually Keep</h3>
+                        <p class="text-sm text-zinc-400">Notes and journal entries by chat, for the days you skip the form.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-8 text-center mt-16">
+                <h3 class="text-xl font-bold text-white mb-3">Say the trade. Check it. Log it.</h3>
+                <p class="text-zinc-400 mb-6 max-w-xl mx-auto">Connect Claude to your journal, tell it what you bought, read the draft, and approve. The stop and the strategy go in at entry, where they belong.
+                The connector is on every plan, including Free. Pro and Elite are free during beta.</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <a href="https://app.sgnldk.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="if(!navigator.webdriver) gtag('event', 'blog_cta_click', {'article': 'log-trade-with-claude'});"
+                        class="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all shadow-lg shadow-blue-900/20">
+                        Start Free
+                    </a>
+                    <a href="../../mcp/"
+                        class="inline-block px-8 py-3 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium rounded-lg transition-all">
+                        How the Connector Works &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <footer id="beta" class="border-t border-zinc-800 bg-zinc-950 py-16">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <p class="mt-12 text-xs text-zinc-600 font-mono">
+                &copy; 2026 SignalDeck | All systems operational
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../backtester/" title="Strategy Backtester" class="hover:text-zinc-400">Backtester</a> |
+                <a href="../../broker-import/" title="Broker Import" class="hover:text-zinc-400">Broker Import</a> |
+                <a href="../../analytics/" title="Trade Analytics" class="hover:text-zinc-400">Analytics</a> |
+                <a href="../../walk-forward-analysis/" title="Walk-Forward Analysis" class="hover:text-zinc-400">Walk-Forward</a> |
+                <a href="../../live-drawdown-monitor/" title="Live Drawdown Monitor" class="hover:text-zinc-400">Drawdown Monitor</a> |
+                <a href="../../trade-replay/" title="Trade Replay" class="hover:text-zinc-400">Trade Replay</a> |
+                <a href="../../mcp/" title="AI Assistant (MCP)" class="hover:text-zinc-400">AI Assistant</a> |
+                <a href="../../forex/" title="Forex Trading Journal" class="hover:text-zinc-400">Forex</a>
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../stocks/" title="Stock Trading Journal" class="hover:text-zinc-400">Stocks</a> |
+                <a href="../../forex/" title="Forex Trading Journal" class="hover:text-zinc-400">Forex</a> |
+                <a href="../../futures/" title="Futures Trading Journal" class="hover:text-zinc-400">Futures</a> |
+                <a href="../../crypto/" title="Crypto Trading Journal" class="hover:text-zinc-400">Crypto</a> |
+                <a href="../../cfd/" title="CFD &amp; Indices Journal" class="hover:text-zinc-400">CFD</a> |
+                <a href="../../day-trading/" title="Day Trading Journal" class="hover:text-zinc-400">Day Trading</a> |
+                <a href="../../psychology/" title="Trading Psychology Journal" class="hover:text-zinc-400">Psychology</a> |
+                <a href="../../new-trade-logic/" title="New Trade Logic" class="hover:text-zinc-400">Trade Logic</a> |
+                <a href="../../public-profile/" title="Public Trader Profile" class="hover:text-zinc-400">Public Profile</a> |
+                <a href="../../public-strategy/" title="Public Strategy Pages" class="hover:text-zinc-400">Strategy Sharing</a> |
+                <a href="../../r-multiple-trading/" title="R-Multiple Trading" class="hover:text-zinc-400">R-Multiple</a> |
+                <a href="../../mt4-journal/" title="MT4 Trading Journal" class="hover:text-zinc-400">MT4</a> |
+                <a href="../../news/" title="Market News" class="hover:text-zinc-400">News</a>
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../release-history.html" title="Release History">Release History</a> |
+                <a href="../../clubs.html" title="Clubs" class="hover:text-zinc-400">Clubs</a> |
+                <a href="../../jobs/" title="Jobs" class="hover:text-zinc-400">Jobs</a> |
+                <a href="../" title="Blog" class="hover:text-zinc-400">Blog</a>
+            </p>
+            <p class="mt-1 text-xs text-zinc-600 font-mono">
+                <a href="https://x.com/sgnldk" title="@sgnldk on X" target="_blank" rel="noopener noreferrer">X</a> |
+                <a href="https://www.youtube.com/@SignalDeck" title="SignalDeck Youtube" target="_blank" rel="noopener noreferrer">Youtube</a> |
+                <a href="https://www.linkedin.com/company/sgnldk" target="_blank" rel="noopener noreferrer" title="SignalDeck LinkedIn">LinkedIn</a> |
+                <a href="https://bsky.app/profile/sgnldk.com" title="SignalDeck Bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a> |
+                <a href="../../discord.html" title="SignalDeck Discord">Discord</a>
+            </p>
+            <p class="mt-1 text-[10px] text-zinc-700 font-mono">
+                <a href="https://sgnldk.com/about/" class="hover:text-zinc-500">About</a> | <a href="https://sgnldk.com/contact.html" class="hover:text-zinc-500">Contact</a> |
+                <a href="https://sgnldk.com/privacy.html" class="hover:text-zinc-500">Privacy</a> |
+                <a href="https://sgnldk.com/terms.html" class="hover:text-zinc-500">Terms</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    (function(){var b=document.getElementById('mobile-menu-btn'),m=document.getElementById('mobile-menu');if(b&&m){b.addEventListener('click',function(){m.classList.toggle('hidden');});}})();
+    </script>
+</body>
+</html>

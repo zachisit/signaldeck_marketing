@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>SignalDeck — Banner 01-BT · Log a Trade by Chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1500px; height: 750px; overflow: hidden; background: #09090b; }
+body { position: relative; font-family: Inter, -apple-system, sans-serif; }
+.band-top { position: absolute; top: 0; left: 0; right: 0; height: 125px; background: linear-gradient(to bottom, rgba(168,85,247,0.12) 0%, rgba(59,130,246,0.04) 55%, transparent 100%); }
+.band-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 123px; background: linear-gradient(105deg, #3b82f6 0%, #6366f1 45%, #a855f7 100%); }
+.stage { position: absolute; top: 125px; left: 0; width: 1500px; height: 500px; overflow: hidden; }
+</style>
+</head>
+<body>
+
+  <div class="band-top"></div>
+
+  <div class="stage">
+    <svg id="svg" width="1500" height="500" style="position:absolute;top:0;left:0;"></svg>
+
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,transparent 0%,transparent 58%,rgba(9,9,11,0.55) 70%,rgba(9,9,11,0.97) 84%);pointer-events:none;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(9,9,11,0.5) 0%,transparent 20%,transparent 80%,rgba(9,9,11,0.5) 100%);pointer-events:none;"></div>
+
+    <div style="position:absolute;top:54px;right:68px;text-align:right;z-index:10;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#3b82f6;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:14px;">SignalDeck</div>
+      <div style="font-size:70px;font-weight:900;letter-spacing:-0.038em;line-height:0.95;color:#fff;margin-bottom:14px;">
+        Say the Trade.<br>
+        <span style="background:linear-gradient(95deg,#60a5fa 0%,#a855f7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;">Check It. Log It.</span>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#52525b;letter-spacing:0.05em;margin-bottom:7px;">Logging a Trade Through Claude</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#3f3f46;letter-spacing:0.04em;">demo account &middot; real fills</div>
+    </div>
+
+    <div style="position:absolute;bottom:26px;right:68px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#27272a;letter-spacing:0.1em;z-index:10;">sgnldk.com</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,#3b82f6,#a855f7);"></div>
+  </div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('svg');
+  function el(p, t, a, txt) { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (txt) e.textContent = txt; p.appendChild(e); return e; }
+  const mono = { 'font-family': 'JetBrains Mono, monospace' };
+  // One sentence in, one trade out: the AMD trade Claude Code created on the demo account (trade #1).
+  const L = 56;
+  el(svg, 'rect', { x: L, y: 22, width: 520, height: 98, rx: 16, fill: '#3b82f6', 'fill-opacity': 0.16, stroke: '#3b82f6', 'stroke-opacity': 0.55 });
+  [['"Bought 40 AMD Friday at 510.20 when it broke', 54], ['Thursday\'s high. Stop 491. Breakout setup,', 78], ['tag it A+ Setup."', 102]].forEach(([t, y]) =>
+    el(svg, 'text', { ...mono, x: L + 22, y, 'font-size': 15, fill: '#dbeafe' }, t));
+  el(svg, 'path', { d: `M ${L + 250} 132 L ${L + 250} 158 M ${L + 240} 148 L ${L + 250} 158 L ${L + 260} 148`, stroke: '#a855f7', 'stroke-width': 2.5, fill: 'none' });
+  el(svg, 'rect', { x: L, y: 170, width: 520, height: 300, rx: 14, fill: '#18181b', stroke: '#3f3f46' });
+  el(svg, 'text', { ...mono, x: L + 22, y: 202, 'font-size': 12, 'font-weight': 700, fill: '#71717a', 'letter-spacing': '0.12em' }, 'NEW TRADE · SHOWN BEFORE IT IS WRITTEN');
+  const F = [['SYMBOL', 'AMD · LONG', '#fafafa'], ['ENTRY', 'DEC 18 · 11:52 · 510.20', '#fafafa'], ['SIZE', '40 shares', '#fafafa'], ['STOP', '491.00', '#fafafa'],
+    ['STRATEGY', 'Breakout · A+ Setup', '#fafafa'], ['RISK (1R)', '$768', '#a855f7'], ['RULE CHECK', '$18 over the $750 limit', '#f59e0b']];
+  F.forEach(([k, v, c], i) => {
+    const y = 240 + i * 33;
+    el(svg, 'text', { ...mono, x: L + 22, y, 'font-size': 12, 'font-weight': 700, fill: '#71717a', 'letter-spacing': '0.1em' }, k);
+    el(svg, 'text', { ...mono, x: L + 180, y, 'font-size': 15, 'font-weight': 700, fill: c }, v);
+  });
+})();
+</script>
+</body>
+</html>

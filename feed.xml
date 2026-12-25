@@ -33,6 +33,15 @@
     ================================================================ -->
 
     <item>
+      <title>Close a Trade by Telling Claude How It Ended</title>
+      <link>https://sgnldk.com/blog/close-position-by-chat/</link>
+      <guid isPermaLink="true">https://sgnldk.com/blog/close-position-by-chat/</guid>
+      <pubDate>Fri, 25 Dec 2026 12:30:00 +0000</pubDate>
+      <description>We told Claude how two demo trades ended on real prices: a stop gapped through at -1.65R and a partial sale at 2R. It recorded both, kept the original stop, and asked before writing the post-mortem.</description>
+      <content:encoded>Tested walkthrough of closing trades by chat. Claude Code (Claude Opus 5.5), connected to a demo SignalDeck account through the MCP connector with a write-enabled token, closed two demo trades on real prices. AMD (40 shares at 510.20, stop 491) gapped under the stop on 2026-12-22 and sold at 478.60: Claude kept 491 as the stop the exit is measured against, so the result is -$1,264.00 and -1.65R, not -1R. META (25 shares at 713.40, stop 706.50): 12 shares sold at the 2R target 727.20 on 2026-12-21 became a new closed trade (+$165.60, +2.0R); the stop on the 13 open shares moved to 713.40 in the edited-stop field, leaving the original stop and the 1R risk unchanged. Before saving a post-mortem Claude asked seven questions and saved only the trader's answers. It misread SignalDeck's one-minute execution indicators (RSI-14, SMA-200) as daily values, corrected in the post. Partial close works for stock and crypto trades entered by hand or by chat. Connector on every plan including Free.</content:encoded>
+      <enclosure url="https://sgnldk.com/assets/banner-01bu-close-trade.png" length="0" type="image/png"/>
+    </item>
+    <item>
       <title>Log a Trade by Telling Claude What You Did</title>
       <link>https://sgnldk.com/blog/log-trade-with-claude/</link>
       <guid isPermaLink="true">https://sgnldk.com/blog/log-trade-with-claude/</guid>

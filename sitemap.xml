@@ -861,7 +861,7 @@
 
   <url>
     <loc>https://sgnldk.com/blog/crypto-trading-journal/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -907,7 +907,14 @@
 
   <url>
     <loc>https://sgnldk.com/blog/close-position-by-chat/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.80</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://sgnldk.com/blog/crypto-trades-by-chat/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>

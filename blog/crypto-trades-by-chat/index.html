@@ -42,7 +42,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Logging Crypto Trades by Chat: Fractional Size, Fees in the Coin, and the Swap",
-    "description": "Tested walkthrough of logging crypto trades in SignalDeck by telling Claude Code what happened, through SignalDeck's MCP connector with a write-enabled token, on a demo account with real December 2026 prices: an ETH buy with the fee taken in ETH recorded as the quantity received plus a dollar fee, an ETH-to-SOL swap recorded as two dollar trades, and an overnight SOL stop fill closed at -1.01R; the post explains why a SOL/ETH pair trade would be the wrong record.",
+    "description": "Tested walkthrough of logging crypto trades in SignalDeck by telling Claude Code what happened, through SignalDeck's MCP connector with a write-enabled token, on a demo account with illustrative fills inside observed December 2026 price ranges: an ETH buy with the fee taken in ETH recorded as the quantity received plus a dollar fee, an ETH-to-SOL swap recorded as two dollar trades, and an overnight SOL stop fill closed at -1.01R; the post explains why a SOL/ETH pair trade would be the wrong record.",
     "author": {
         "@type": "Organization",
         "name": "SignalDeck",
@@ -85,7 +85,7 @@
             "name": "How do I record a fee that the exchange took in the coin?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Record the quantity that landed in your account, not the quantity you ordered, and record the fee once, in dollars. In our example 0.35 ETH was bought at 1,543.40 and 0.00035 ETH was taken as the fee: the trade holds 0.34965 ETH with a $0.54 buy fee. That adds up to the 540.19 USDC paid. Recording 0.35 would count ETH you never held."
+                "text": "Record the quantity that landed in your account, not the quantity you ordered, and record the fee once, in dollars. In our example 0.35 ETH was bought at 1,543.40 and 0.00035 ETH was taken as the fee: the trade holds 0.34965 ETH with a $0.54 buy fee. That adds up to the 540.19 USDC paid, counting one USDC as one dollar. Recording 0.35 would count ETH you never held."
             }
         },
         {
@@ -319,7 +319,7 @@
                 </div>
                 <div class="mb-8">
                     <h3 class="text-lg font-semibold text-white mb-2">How do I record a fee that the exchange took in the coin?</h3>
-                    <p class="text-zinc-400 leading-relaxed">Record the quantity that landed in your account, not the quantity you ordered, and record the fee once, in dollars. In our example 0.35 ETH was bought at 1,543.40 and 0.00035 ETH was taken as the fee: the trade holds 0.34965 ETH with a $0.54 buy fee. That adds up to the 540.19 USDC paid. Recording 0.35 would count ETH you never held.</p>
+                    <p class="text-zinc-400 leading-relaxed">Record the quantity that landed in your account, not the quantity you ordered, and record the fee once, in dollars. In our example 0.35 ETH was bought at 1,543.40 and 0.00035 ETH was taken as the fee: the trade holds 0.34965 ETH with a $0.54 buy fee. That adds up to the 540.19 USDC paid, counting one USDC as one dollar. Recording 0.35 would count ETH you never held.</p>
                 </div>
                 <div class="mb-8">
                     <h3 class="text-lg font-semibold text-white mb-2">How do I log a crypto-to-crypto swap?</h3>

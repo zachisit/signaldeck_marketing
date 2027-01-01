@@ -33,6 +33,15 @@
     ================================================================ -->
 
     <item>
+      <title>How to Export Your Trade History From Robinhood, Webull and Coinbase</title>
+      <link>https://sgnldk.com/blog/export-robinhood-coinbase-history/</link>
+      <guid isPermaLink="true">https://sgnldk.com/blog/export-robinhood-coinbase-history/</guid>
+      <pubDate>Fri, 01 Jan 2027 12:30:00 +0000</pubDate>
+      <description>Where the trade history export lives in Robinhood, Webull and Coinbase, what each file leaves out, and how to bring it into a trading journal, with a demo CSV import step by step.</description>
+      <content:encoded>How to export trade history, from each platform's help pages as of 2027-01-01. Robinhood: Account, Menu, Reports and statements, Reports, Generate new report; CSV, usually about 2 hours (up to 24); crypto, futures and spending activity are not included. Webull: Account, History, Export Orders; CSV by email in 5 to 10 minutes; lists all orders including cancelled and failed, so keep only what executed, at the filled quantity and price. Coinbase: Settings, Accounts, Statements; monthly or custom statement in CSV, HTML or PDF, available from account creation. None of the three lists its columns. SignalDeck has no preset for these files: use Generic CSV, map the columns, turn on buy/sell pairing (matches a buy to a later sell of the same symbol and exact quantity), import stocks and crypto separately, pick a default strategy (applied to every row), and write dollar-priced crypto symbols as pairs such as BTCUSD (a bare BTC imports with no price data). Tested with demo files laid out like a broker history, not the platforms' own files. Demo: five stock rows became three trades (NVDA +$660, AAPL -$163.50, TSLA open), crypto BTCUSD +$220.24 after fees and ETHUSD open, fills inside real December 2026 daily ranges. The broker history has no stop, target, setup, exit reason or entry chart, so no R-multiple. SnapTrade connection covers Robinhood, Webull and Coinbase; SignalDeck's SnapTrade import fetches the last 30 days by default and never closes a trade it did not import, so give each position to one route by buy date and close file-imported open positions by hand. CSV import and SnapTrade on every plan including Free (futures rows need the Futures plan).</content:encoded>
+      <enclosure url="https://sgnldk.com/assets/banner-01bw-export-history.png" length="0" type="image/png"/>
+    </item>
+    <item>
       <title>Logging Crypto Trades by Chat: Fractional Size, Fees in the Coin, and the Swap</title>
       <link>https://sgnldk.com/blog/crypto-trades-by-chat/</link>
       <guid isPermaLink="true">https://sgnldk.com/blog/crypto-trades-by-chat/</guid>

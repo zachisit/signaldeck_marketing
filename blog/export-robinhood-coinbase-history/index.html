@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L30T1BW9L8"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L30T1BW9L8');
+    </script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="../../img/mark-blue-512.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Export Robinhood, Webull and Coinbase Trade History (2027 Steps) | SignalDeck</title>
+    <meta name="description" content="Where the trade history export lives in Robinhood, Webull and Coinbase, what each file leaves out, and how to bring it into a trading journal, with screenshots of a demo CSV import and the connect-instead option.">
+    <meta name="keywords" content="export robinhood trade history, robinhood account activity csv, webull export orders, webull transaction history, coinbase transaction history export, coinbase statement csv, import trades into trading journal, snaptrade robinhood">
+    <meta name="author" content="SignalDeck">
+
+    <link rel="canonical" href="https://sgnldk.com/blog/export-robinhood-coinbase-history/">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sgnldk.com/blog/export-robinhood-coinbase-history/">
+    <meta property="og:title" content="How to Export Your Trade History From Robinhood, Webull and Coinbase | SignalDeck">
+    <meta property="og:description" content="The export path for Robinhood, Webull and Coinbase, checked on each platform&#x27;s help pages on January 1, 2027, what each file leaves out, and a demo import into SignalDeck step by step.">
+    <meta property="og:image" content="https://sgnldk.com/assets/banner-01bw-export-history.png">
+    <meta property="og:image:width" content="1500">
+    <meta property="og:image:height" content="750">
+    <meta property="og:site_name" content="SignalDeck">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sgnldk">
+    <meta name="twitter:url" content="https://sgnldk.com/blog/export-robinhood-coinbase-history/">
+    <meta name="twitter:title" content="How to Export Your Trade History From Robinhood, Webull and Coinbase | SignalDeck">
+    <meta name="twitter:description" content="The export path for Robinhood, Webull and Coinbase, checked on each platform&#x27;s help pages on January 1, 2027, what each file leaves out, and a demo import into SignalDeck step by step.">
+    <meta name="twitter:image" content="https://sgnldk.com/assets/banner-01bw-export-history.png">
+
+    <!-- SEO CONVENTION: update dateModified above whenever this article is edited -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Export Your Trade History From Robinhood, Webull and Coinbase",
+    "description": "How to export trade history from Robinhood (account activity report), Webull (Export Orders) and Coinbase (account statements), from each platform's help pages as of January 1, 2027, what each file omits, and a tested import of two demo files into SignalDeck through Generic CSV with buy and sell pairing, on a demo account with fills inside real December 2026 daily ranges; plus the SnapTrade connection and its default 30-day look-back.",
+    "author": {
+        "@type": "Organization",
+        "name": "SignalDeck",
+        "@id": "https://sgnldk.com/#org"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SignalDeck",
+        "@id": "https://sgnldk.com/#org",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://sgnldk.com/img/mark-blue-512.png"
+        }
+    },
+    "datePublished": "2027-01-01",
+    "dateModified": "2027-01-01",
+    "image": "https://sgnldk.com/assets/banner-01bw-export-history.png",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sgnldk.com/blog/export-robinhood-coinbase-history/"
+    }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I export my trade history from Robinhood?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In the app: Account, then Menu, then Reports and statements, then Reports, then Generate new report. Pick the account type and the start and end dates. Robinhood says most reports take about 2 hours and can take up to 24, and the file is a CSV. Its help page says crypto, futures and spending activity are not in these reports."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I export my Webull order history?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "On mobile: Account, choose the account, History, then Export Orders (the download icon at the top right), confirm your email and submit. On the desktop app it is under the Orders widget's settings menu. Webull emails a CSV within about 5 to 10 minutes. It lists orders, including cancelled and failed ones, so before importing keep only what actually executed, using the filled quantity and fill price. A partly filled order is still a real trade."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I download my Coinbase transaction history?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In a browser: profile icon, Settings, Accounts, then Statements. You can download a monthly statement or generate a custom one by asset, transaction type and date, and choose CSV. Coinbase says statements are available from the time the account was created. The gain and loss report for taxes is separate, in the Tax Center."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I import a Robinhood, Webull or Coinbase CSV into SignalDeck?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Through the Generic CSV option, after some cleanup. SignalDeck has no preset for these three files, so you map the columns yourself: symbol, buy or sell, date, price, quantity and fees. Keep only executed trades, turn on the option that pairs each buy with a sell, import stocks and crypto as separate files, and when your crypto prices and fees are in dollars, write the symbol as a pair such as BTCUSD. We tested this with demo files laid out like a broker history, not with the platforms' own files, so check the preview."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Should I connect my broker or upload a CSV?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Often both, for different positions. SignalDeck's SnapTrade connection covers Robinhood, Webull and Coinbase and keeps new trades coming in, but by default it fetches only the last 30 days of activity, and it never closes a trade it did not import. Give each position to one route by its buy date: bought before the window, from a file; bought inside it, from the connection. A position you import from a file as open has to be closed by hand when you sell it, because the connection will not close it. Then compare your open trades with the broker's holdings."
+            }
+        }
+    ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sgnldk.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://sgnldk.com/blog/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How to Export Your Trade History From Robinhood, Webull and Coinbase",
+            "item": "https://sgnldk.com/blog/export-robinhood-coinbase-history/"
+        }
+    ]
+}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/site.css">
+
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .cursor-blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-300 font-sans antialiased selection:bg-purple-500 selection:text-white">
+
+    <nav class="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <img src="../../img/logo-horizontal-light.svg" class="h-7 w-auto" alt="SignalDeck">
+                    <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[8px] font-bold bg-blue-900/50 text-blue-200 border border-blue-700/50 uppercase tracking-wide" aria-label="Platform currently in beta testing phase">Beta</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="../../demo/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Demo</a>
+                    <a href="../../plans/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Plans</a>
+                    <a href="../../compare/" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Compare</a>
+                    <a href="../../discord.html" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Discord</a>
+                    <a href="../../" title="Home" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Back to Home</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 text-zinc-400 hover:text-white" aria-label="Toggle navigation menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950 px-4 py-3 space-y-1">
+            <a href="../../demo/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Demo</a>
+            <a href="../../plans/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Plans</a>
+            <a href="../../compare/" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Compare</a>
+            <a href="../../discord.html" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white border-b border-zinc-800/50">Discord</a>
+            <a href="../../" class="block py-2.5 text-sm font-medium text-zinc-400 hover:text-white">Back to Home</a>
+        </div>
+    </nav>
+
+    <header class="pt-16 pb-4">
+        <div class="max-w-3xl mx-auto px-4">
+            <a href="../" class="text-xs font-mono text-zinc-500 hover:text-blue-400 transition-colors mb-6 inline-block">&larr; Back to Blog</a>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-xs font-mono text-zinc-500">2027-01-01</span>
+                <span class="text-xs font-mono text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">Platform Support</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
+                How to Export Your Trade History From Robinhood, Webull and Coinbase
+            </h1>
+            <p class="text-lg text-zinc-400 leading-relaxed">
+                Your broker keeps a record of every fill. Getting it out as a file you can use is a few menus deep, and the path is different on every platform. Below are the steps for Robinhood, Webull and Coinbase, taken from each platform's own help pages on January 1, 2027, with what each file leaves out. Then the file goes into SignalDeck: a demo import, step by step, with the option to connect the account instead.
+            </p>
+        </div>
+    </header>
+
+    <article class="py-12">
+        <div class="max-w-3xl mx-auto px-4">
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Why You Want the History at All</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">A broker's history shows what happened: the symbol, the date, the price, the size and the fee. That is enough to see which trades made money. It is not enough to see why. A journal adds the plan around each fill: where the stop was, what the setup was, and why you got out. The export is the start of that record, not the whole of it, and the last section of this post shows exactly which parts are missing.</p>
+            <p class="text-zinc-300 leading-relaxed mb-6">Each platform also has separate tax documents, such as the 1099 or a gain and loss report. They are built for the tax return, not for reviewing trades, and this post does not cover them. Menus change, so if a step below does not match your screen, the linked help page is the place to check.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Robinhood</h2>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mb-3">Robinhood: account activity report (CSV)</div>
+                <ol class="list-decimal pl-5 text-zinc-300 leading-relaxed">
+                    <li class="mb-2">In the app, open <strong class="text-white">Account</strong>, then <strong class="text-white">Menu</strong>. On the web, skip the Menu step.</li>
+                    <li class="mb-2">Choose <strong class="text-white">Reports and statements</strong>, then <strong class="text-white">Reports</strong>.</li>
+                    <li class="mb-2">Tap <strong class="text-white">Generate new report</strong>, pick the account type and the start and end dates.</li>
+                    <li class="mb-2">Wait for the notification. The CSV appears under Reports.</li>
+                </ol>
+            </div>
+            <p class="text-zinc-300 leading-relaxed mb-6">Robinhood's <a href="https://robinhood.com/us/en/support/articles/finding-your-reports-and-statements/" target="_blank" rel="noopener" class="text-blue-400 hover:underline">help page</a> says most reports take 2 hours and can take up to 24. It covers brokerage and retirement accounts. It also says plainly that crypto, futures and spending account activity are not included. The monthly statements are PDFs, not a trade file. A realized gain and loss report exists too, but you ask for it through support chat.</p>
+            <p class="text-zinc-300 leading-relaxed mb-6">For crypto held at Robinhood in the US, we could not find a self-serve CSV path in Robinhood's US help pages. Its tax pages mention CSV transaction files that become available after the consolidated 1099, without a click path. If you trade crypto there, check the app, or use the connection described at the end of this post.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Webull</h2>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mb-3">Webull: Export Orders (CSV by email)</div>
+                <ol class="list-decimal pl-5 text-zinc-300 leading-relaxed">
+                    <li class="mb-2">On mobile, tap <strong class="text-white">Account</strong> at the bottom, choose the account, then tap <strong class="text-white">History</strong>.</li>
+                    <li class="mb-2">Tap <strong class="text-white">Export Orders</strong>, the download icon at the top right.</li>
+                    <li class="mb-2">Confirm the email address and tap <strong class="text-white">Submit</strong>.</li>
+                    <li class="mb-2">On the desktop app: Account, then the Orders widget's settings menu (three lines, top right), then Export Orders.</li>
+                </ol>
+            </div>
+            <p class="text-zinc-300 leading-relaxed mb-6">Per Webull's <a href="https://www.webull.com/help/faq/992-How-do-I-get-a-copy-of-my-transaction-history" target="_blank" rel="noopener" class="text-blue-400 hover:underline">help page</a>, the CSV arrives by email within about 5 to 10 minutes. It is a list of <em>orders</em>, not of fills or cash movements: filled, partially filled, pending, working, cancelled and failed orders all appear. Before importing, keep only what actually executed, and use the filled quantity and the average fill price, not the quantity or limit price you asked for. A partly filled order is still a real trade for the part that filled; an order that filled nothing is not a trade at all. Statements and trade confirmations live elsewhere (<a href="https://www.webull.com/help/faq/10942-Locating-Trade-Confirmations-and-Account-Statements" target="_blank" rel="noopener" class="text-blue-400 hover:underline">Webull's documents page</a>), and that page says monthly statements for crypto accounts are not currently available.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Coinbase</h2>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mb-3">Coinbase: account statement (CSV)</div>
+                <ol class="list-decimal pl-5 text-zinc-300 leading-relaxed">
+                    <li class="mb-2">In a browser, open the profile icon, then <strong class="text-white">Settings</strong>, then <strong class="text-white">Accounts</strong>, then <strong class="text-white">Statements</strong>. On mobile: main menu, Account &amp; settings, Statements.</li>
+                    <li class="mb-2">Download a monthly statement, or generate a custom one: choose the asset, the transaction type and the dates.</li>
+                    <li class="mb-2">Choose <strong class="text-white">CSV</strong> as the format (HTML and PDF are the other options) and generate it.</li>
+                </ol>
+            </div>
+            <p class="text-zinc-300 leading-relaxed mb-6">Coinbase's <a href="https://help.coinbase.com/en/coinbase/taxes/tools/statements" target="_blank" rel="noopener" class="text-blue-400 hover:underline">help page</a> says statements are available from the time the account was created, so you can go back to the start. Check the dates and transaction types you picked before you rely on the file. The gain and loss report is separate, in the Tax Center. The page covers Coinbase.com; it says nothing about Coinbase Advanced.</p>
+            <p class="text-zinc-300 leading-relaxed mb-6">None of the three help pages lists the columns in its file, so this post does not either. Open the file before you import it and find the columns that hold the symbol, buy or sell, the date, the price, the quantity and the fee.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Bringing the File Into SignalDeck</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">SignalDeck's CSV importer has presets for nine broker and platform formats, including Schwab, Interactive Brokers and Vanguard. There is no preset for Robinhood, Webull or Coinbase, so these files go through <strong class="text-white">Generic CSV</strong>, where you pick each column yourself. To show it, we imported two small demo files on a demo account. Nobody traded them: we chose each fill price inside that day's real trading range, and the fees are illustrative. The files have one row per buy or sell, the way a transaction history is laid out, with column names of our own. We did not import the platforms' own files, so treat those as untested with this flow and read the preview carefully:</p>
+            <pre class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 mb-6 overflow-x-auto text-sm text-zinc-300 font-mono">Date,Instrument,Action,Quantity,Price,Fees
+2026-12-08,AAPL,Buy,15,350.40,0
+2026-12-11,AAPL,Sell,15,339.50,0
+2026-12-16,NVDA,Buy,40,124.10,0
+2026-12-21,NVDA,Sell,40,140.60,0
+2026-12-22,TSLA,Buy,10,385.40,0</pre>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-exports-02-map-columns.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-exports-02-map-columns.webp" width="1792" height="2120" loading="lazy" decoding="async" alt="SignalDeck CSV import, step 3 Map Columns: Symbol mapped to Instrument, Buy/Sell Column to Action, Entry Date to Date, Entry Price to Price, Shares to Quantity, Fees to Fees, exit date and exit price skipped. Instrument Type Stock, Trading Style Swing, Default Strategy Breakout, Default Account Default Broker. Both checkboxes on: Pair Buy to entry and Sell to exit into closed trades, and Match rows against trades already in SignalDeck." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Generic CSV, mapped by hand. The key setting is the first checkbox: it pairs each buy with a sell of the same size into one closed trade.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">Four choices on this screen matter for a broker file:</p>
+            <div class="overflow-x-auto mb-6">
+                <table class="w-full bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden text-sm">
+                    <thead>
+                        <tr class="bg-zinc-800 text-xs font-mono uppercase tracking-wider text-zinc-400"><th class="px-4 py-3 text-left font-semibold">Setting</th><th class="px-4 py-3 text-left font-semibold">What to do</th><th class="px-4 py-3 text-left font-semibold">Why</th></tr>
+                    </thead>
+                    <tbody class="text-zinc-300">
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Pair Buy/Sell</td><td class="px-4 py-3">Turn it on</td><td class="px-4 py-3">Pairing matches each buy to a sell of the same symbol and the <em>same quantity</em>, on the same day or later. It reads the side column as Buy, Sell or a few variants such as Buy to Open; any other label, a dividend for example, is skipped without a warning.</td></tr>
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Instrument Type</td><td class="px-4 py-3">One file per type</td><td class="px-4 py-3">The type applies to the whole file, so import stocks and crypto separately.</td></tr>
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Default Strategy</td><td class="px-4 py-3">Pick one, fix later</td><td class="px-4 py-3">Import needs a strategy, and every row gets the same one. Change it on each trade afterwards.</td></tr>
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Match existing trades</td><td class="px-4 py-3">Leave it on</td><td class="px-4 py-3">It skips a row whose symbol, side, type, entry date and entry price match a trade already there; quantity and account are not compared, so look at what it skipped. A row that shows a close and matches exactly one of your open trades closes that trade instead; if several match, it leaves them alone.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-exports-03-stock-preview.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-exports-03-stock-preview.webp" width="1792" height="750" loading="lazy" decoding="async" alt="SignalDeck CSV import, step 4 Preview and Validate: 2 ready, 1 warning, 0 errors. AAPL long 2026-12-08 at 350.4, 15 shares, ready. NVDA long 2026-12-16 at 124.1, 40 shares, ready. TSLA long 2026-12-22 at 385.4, 10 shares, warning: No matching Sell row, imports as OPEN." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Five rows became three trades: two closed round trips and one open position the file never sold.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">The preview is where to catch a bad file. Five rows became three trades: AAPL and NVDA each paired with a sale, and TSLA, bought and never sold in the file, comes in as an open position, flagged so you can check it is really still held. Pairing needs the sell to match the buy's quantity exactly. If you bought 10 shares twice and sold 20 at once, nothing pairs, and the preview shows errors or open trades that are not open. For one position like that, the fix is in the file: one buy row with the total quantity, the quantity-weighted average price, the fees added up and the first buy's date. A partial sale is the reverse: split the buy row in two, one part the size of the sale and the rest left open. Pairing also uses dates, not times, and within one day it follows the order of the rows, so keep the rows in the order the trades actually happened.</p>
+            <p class="text-zinc-300 leading-relaxed mb-6">The crypto file needs one more change. If your file names just the coin, such as BTC, add the currency: SignalDeck prices crypto as a pair. A row imported as plain BTC is accepted without a warning, but SignalDeck's price source has no ticker called BTC, so the trade gets no live price. Our demo prices and fees are in dollars, so we wrote BTCUSD and ETHUSD. If your account trades in another currency, renaming the symbol does not convert the prices:</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-exports-04-crypto-preview.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-exports-04-crypto-preview.webp" width="1792" height="710" loading="lazy" decoding="async" alt="SignalDeck CSV import preview for the crypto file with Instrument Type Crypto: BTCUSD long 2026-12-16 at 44120, 0.05, fees 56.26, ready. ETHUSD long 2026-12-21 at 1455, 1.2, fees 10.48, warning: No matching Sell row, imports as OPEN." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">The crypto file: fractional sizes come through, and the buy and sell fees of the BTC round trip are added together.</figcaption>
+            </figure>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-exports-05-trades-list.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-exports-05-trades-list.webp" width="2432" height="940" loading="lazy" decoding="async" alt="SignalDeck Trade History, 5 records: TSLA open, current $389.60, +1.09%; ETH/USD open, $1,614.11, +10.94%; BTC/USD closed at $49,650.00, +12.53%; NVDA closed at $140.60, +13.30%; AAPL closed at $339.50, -3.11%." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">Both files in the journal. The open TSLA and ETH trades show the price when we captured the screen; the percentages are price moves before fees.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">The numbers check out against the file. NVDA: (140.60 &minus; 124.10) &times; 40 = <strong class="text-white">+$660</strong>. AAPL: (339.50 &minus; 350.40) &times; 15 = <strong class="text-white">&minus;$163.50</strong>. BTC: (49,650 &minus; 44,120) &times; 0.05 = $276.50, less $56.26 of fees = <strong class="text-white">+$220.24</strong>. The list shows each trade's price move before fees, so BTC reads +12.53% there while its dollar result is after fees.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">What the Export Is Missing</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">Open one of the imported trades and the gap is plain. The fields we mapped are there. Everything that lived only in your head is blank:</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-exports-06-nvda-detail.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-exports-06-nvda-detail.webp" width="2560" height="2292" loading="lazy" decoding="async" alt="SignalDeck Trade Details for NVDA, closed, strategy Breakout (the import default), no tags. Entry Dec 16, 2026 at $124.10, long, 40 shares, 5 days held, buy and sell fees $0.00. Final P/L 13.30%, $660.00; exit Dec 21, 2026 at $140.60, exit reason N/A. Planned risk and reward: risk, reward and R-multiple empty, with the note Enter entry, stop and target to calculate. Original stop N/A, target N/A, setup confidence, psych confidence and emotional scale N/A. Entry method Manual, last edited Jan 1, 2027 (the day of the import). No entry or exit screenshot." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">An imported trade: right prices, right result, and no stop, no target, no reason for the exit. Without a stop there is no R-multiple.</figcaption>
+            </figure>
+            <div class="overflow-x-auto mb-6">
+                <table class="w-full bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden text-sm">
+                    <thead>
+                        <tr class="bg-zinc-800 text-xs font-mono uppercase tracking-wider text-zinc-400"><th class="px-4 py-3 text-left font-semibold">Field</th><th class="px-4 py-3 text-left font-semibold">In a broker history?</th><th class="px-4 py-3 text-left font-semibold">Why it matters</th></tr>
+                    </thead>
+                    <tbody class="text-zinc-300">
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Entry, exit, size, fees</td><td class="px-4 py-3">Yes</td><td class="px-4 py-3">The result in dollars.</td></tr>
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Stop at entry</td><td class="px-4 py-3">No</td><td class="px-4 py-3">Without it there is no risk, so no R-multiple, and big and small bets look alike.</td></tr>
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Target</td><td class="px-4 py-3">No</td><td class="px-4 py-3">Shows whether you took the move you planned.</td></tr>
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Strategy and setup</td><td class="px-4 py-3">No</td><td class="px-4 py-3">The import gives every trade one default. Which setups work is the main thing a review answers.</td></tr>
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Exit reason</td><td class="px-4 py-3">No</td><td class="px-4 py-3">Stop, target, or nerves: the difference between a rule and a habit.</td></tr>
+                        <tr class="border-t border-zinc-800"><td class="px-4 py-3 text-white font-medium">Chart at entry</td><td class="px-4 py-3">No</td><td class="px-4 py-3">What you saw when you decided.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-zinc-300 leading-relaxed mb-6">A file cannot supply a plan that was never written down. A stop order in an order export is a clue to your plan, not a record of it. For old trades you can fill in what you remember, and say so in the note. A stop you reconstruct months later is not the stop you set at the time, so treat the R on those trades as rough. From here on, the fix is to record the plan when you enter, not afterwards.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Connecting Instead of Exporting</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">The other way in is a connection. SignalDeck's import screen offers <strong class="text-white">SnapTrade</strong>, an aggregator that connects to the broker with your login and reads the trades, with no file to download:</p>
+            <figure class="my-8">
+                <a href="../../assets/screenshot-exports-01-import-modal.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="../../assets/screenshot-exports-01-import-modal.webp" width="1760" height="856" loading="lazy" decoding="async" alt="SignalDeck Import Trades, step 1 of 4, Choose broker: SnapTrade (Schwab, Robinhood, Coinbase and more), cTrader, Interactive Brokers (IBKR), MetaTrader 4/5 (auto-import via MetaApi, top plan), Tradovate (futures), CSV / Spreadsheet." class="w-full h-auto rounded-xl border border-zinc-800"></a>
+                <figcaption class="text-sm text-zinc-500 mt-3 leading-relaxed">The import screen. SnapTrade is the route for Robinhood, Webull and Coinbase; CSV is the route above.</figcaption>
+            </figure>
+            <p class="text-zinc-300 leading-relaxed mb-6">SnapTrade's <a href="https://support.snaptrade.com/brokerages" target="_blank" rel="noopener" class="text-blue-400 hover:underline">brokerage support table</a> lists buy and sell history for all three. It says Robinhood and Coinbase history goes back to account opening and Webull's to the last two years. We did not connect a real account for this post.</p>
+            <p class="text-zinc-300 leading-relaxed mb-6">Two details decide how to combine the two. <strong class="text-white">By default, SignalDeck's SnapTrade import fetches only the last 30 days of activity.</strong> And the two routes do not recognise each other's trades: the connection matches only on the broker's own ids, which a CSV row does not have, the CSV check compares only a few fields, and the connection never closes a trade it did not import itself.</p>
+            <p class="text-zinc-300 leading-relaxed mb-6">So give each position to one route, decided by when you bought it. A position bought before the 30 days comes from the file, as a complete record: the buy and, if you sold it, the sale. A position bought inside the 30 days comes from the connection. The awkward one is a position you bought before the window and still held when you connected. The connection never sees its buy, so import it from the file as an open trade, and when you sell, close it in SignalDeck yourself: the connection will not. Once both are in, compare your open trades with the broker's current holdings.</p>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Caveats</h2>
+            <p class="text-zinc-300 leading-relaxed mb-6">The export steps are from each platform's help pages as they read on January 1, 2027, and menus change. The demo trades were imported on January 1, which is why the trade shows that date as last edited. The files and column names are ours, built to look like a broker's buy and sell rows; your file's columns will be named differently. The demo covers long stock trades and dollar-priced crypto; short sales, options and other transaction types need their own checks. Fees in the demo are illustrative. The SnapTrade history limits are SnapTrade's own figures, and we did not test them with live accounts. This is a how-to about records, not tax advice: for taxes, use the platform's tax documents.</p>
+
+            <div class="border-t border-zinc-800 pt-12 mt-16">
+                <h2 class="text-2xl font-bold text-white mb-8">Frequently Asked Questions</h2>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">How do I export my trade history from Robinhood?</h3>
+                    <p class="text-zinc-400 leading-relaxed">In the app: Account, then Menu, then Reports and statements, then Reports, then Generate new report. Pick the account type and the start and end dates. Robinhood says most reports take about 2 hours and can take up to 24, and the file is a CSV. Its help page says crypto, futures and spending activity are not in these reports.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">How do I export my Webull order history?</h3>
+                    <p class="text-zinc-400 leading-relaxed">On mobile: Account, choose the account, History, then Export Orders (the download icon at the top right), confirm your email and submit. On the desktop app it is under the Orders widget&#x27;s settings menu. Webull emails a CSV within about 5 to 10 minutes. It lists orders, including cancelled and failed ones, so before importing keep only what actually executed, using the filled quantity and fill price. A partly filled order is still a real trade.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">How do I download my Coinbase transaction history?</h3>
+                    <p class="text-zinc-400 leading-relaxed">In a browser: profile icon, Settings, Accounts, then Statements. You can download a monthly statement or generate a custom one by asset, transaction type and date, and choose CSV. Coinbase says statements are available from the time the account was created. The gain and loss report for taxes is separate, in the Tax Center.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">Can I import a Robinhood, Webull or Coinbase CSV into SignalDeck?</h3>
+                    <p class="text-zinc-400 leading-relaxed">Through the Generic CSV option, after some cleanup. SignalDeck has no preset for these three files, so you map the columns yourself: symbol, buy or sell, date, price, quantity and fees. Keep only executed trades, turn on the option that pairs each buy with a sell, import stocks and crypto as separate files, and when your crypto prices and fees are in dollars, write the symbol as a pair such as BTCUSD. We tested this with demo files laid out like a broker history, not with the platforms&#x27; own files, so check the preview.</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-2">Should I connect my broker or upload a CSV?</h3>
+                    <p class="text-zinc-400 leading-relaxed">Often both, for different positions. SignalDeck&#x27;s SnapTrade connection covers Robinhood, Webull and Coinbase and keeps new trades coming in, but by default it fetches only the last 30 days of activity, and it never closes a trade it did not import. Give each position to one route by its buy date: bought before the window, from a file; bought inside it, from the connection. A position you import from a file as open has to be closed by hand when you sell it, because the connection will not close it. Then compare your open trades with the broker&#x27;s holdings.</p>
+                </div>
+            </div>
+            <div class="border-t border-zinc-800 pt-12 mt-16">
+                <h2 class="text-xl font-bold text-white mb-6">Related Articles</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <a href="../trading-journal-platform-support/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">Which Platforms Can a Trading Journal Sync With?</h3>
+                        <p class="text-sm text-zinc-400">Every connection and file format SignalDeck reads, in one table.</p>
+                    </a>
+                    <a href="../journal-that-fills-itself/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">The Journal That Fills Itself</h3>
+                        <p class="text-sm text-zinc-400">Let a broker connection bring the fills, then fill in the plan by chat.</p>
+                    </a>
+                    <a href="../broker-statement-vs-trading-journal/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">Your Broker Statement Is Not a Trading Journal</h3>
+                        <p class="text-sm text-zinc-400">What the broker records, and what only you can.</p>
+                    </a>
+                    <a href="../crypto-trading-journal/" class="block border border-zinc-800 rounded-lg p-5 hover:border-blue-500/40 transition-colors">
+                        <h3 class="text-white font-semibold mb-1">Crypto Trading Journal: What to Track When It Never Closes</h3>
+                        <p class="text-sm text-zinc-400">Fees in the coin, round-the-clock stops and what to log.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-8 text-center mt-16">
+                <h3 class="text-xl font-bold text-white mb-3">Bring the history in. Then add the plan.</h3>
+                <p class="text-zinc-400 mb-6 max-w-xl mx-auto">Import your broker file or connect the account, then give each trade the stop, the setup and the reason for the exit that a broker history does not carry.
+                CSV import and the SnapTrade connection are on every plan, including Free (futures rows need the Futures plan). Pro and Elite are free during beta.</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <a href="https://app.sgnldk.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="if(!navigator.webdriver) gtag('event', 'blog_cta_click', {'article': 'export-robinhood-coinbase-history'});"
+                        class="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all shadow-lg shadow-blue-900/20">
+                        Start Free
+                    </a>
+                    <a href="../trading-journal-platform-support/"
+                        class="inline-block px-8 py-3 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium rounded-lg transition-all">
+                        Every Supported Platform &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <footer id="beta" class="border-t border-zinc-800 bg-zinc-950 py-16">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <p class="mt-12 text-xs text-zinc-600 font-mono">
+                &copy; 2026 SignalDeck | All systems operational
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../backtester/" title="Strategy Backtester" class="hover:text-zinc-400">Backtester</a> |
+                <a href="../../broker-import/" title="Broker Import" class="hover:text-zinc-400">Broker Import</a> |
+                <a href="../../analytics/" title="Trade Analytics" class="hover:text-zinc-400">Analytics</a> |
+                <a href="../../walk-forward-analysis/" title="Walk-Forward Analysis" class="hover:text-zinc-400">Walk-Forward</a> |
+                <a href="../../live-drawdown-monitor/" title="Live Drawdown Monitor" class="hover:text-zinc-400">Drawdown Monitor</a> |
+                <a href="../../trade-replay/" title="Trade Replay" class="hover:text-zinc-400">Trade Replay</a> |
+                <a href="../../mcp/" title="AI Assistant (MCP)" class="hover:text-zinc-400">AI Assistant</a> |
+                <a href="../../forex/" title="Forex Trading Journal" class="hover:text-zinc-400">Forex</a>
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../stocks/" title="Stock Trading Journal" class="hover:text-zinc-400">Stocks</a> |
+                <a href="../../forex/" title="Forex Trading Journal" class="hover:text-zinc-400">Forex</a> |
+                <a href="../../futures/" title="Futures Trading Journal" class="hover:text-zinc-400">Futures</a> |
+                <a href="../../crypto/" title="Crypto Trading Journal" class="hover:text-zinc-400">Crypto</a> |
+                <a href="../../cfd/" title="CFD &amp; Indices Journal" class="hover:text-zinc-400">CFD</a> |
+                <a href="../../day-trading/" title="Day Trading Journal" class="hover:text-zinc-400">Day Trading</a> |
+                <a href="../../psychology/" title="Trading Psychology Journal" class="hover:text-zinc-400">Psychology</a> |
+                <a href="../../new-trade-logic/" title="New Trade Logic" class="hover:text-zinc-400">Trade Logic</a> |
+                <a href="../../public-profile/" title="Public Trader Profile" class="hover:text-zinc-400">Public Profile</a> |
+                <a href="../../public-strategy/" title="Public Strategy Pages" class="hover:text-zinc-400">Strategy Sharing</a> |
+                <a href="../../r-multiple-trading/" title="R-Multiple Trading" class="hover:text-zinc-400">R-Multiple</a> |
+                <a href="../../mt4-journal/" title="MT4 Trading Journal" class="hover:text-zinc-400">MT4</a> |
+                <a href="../../news/" title="Market News" class="hover:text-zinc-400">News</a>
+            </p>
+            <p class="mt-2 text-xs text-zinc-600 font-mono">
+                <a href="../../release-history.html" title="Release History">Release History</a> |
+                <a href="../../clubs.html" title="Clubs" class="hover:text-zinc-400">Clubs</a> |
+                <a href="../../jobs/" title="Jobs" class="hover:text-zinc-400">Jobs</a> |
+                <a href="../" title="Blog" class="hover:text-zinc-400">Blog</a>
+            </p>
+            <p class="mt-1 text-xs text-zinc-600 font-mono">
+                <a href="https://x.com/sgnldk" title="@sgnldk on X" target="_blank" rel="noopener noreferrer">X</a> |
+                <a href="https://www.youtube.com/@SignalDeck" title="SignalDeck Youtube" target="_blank" rel="noopener noreferrer">Youtube</a> |
+                <a href="https://www.linkedin.com/company/sgnldk" target="_blank" rel="noopener noreferrer" title="SignalDeck LinkedIn">LinkedIn</a> |
+                <a href="https://bsky.app/profile/sgnldk.com" title="SignalDeck Bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a> |
+                <a href="../../discord.html" title="SignalDeck Discord">Discord</a>
+            </p>
+            <p class="mt-1 text-[10px] text-zinc-700 font-mono">
+                <a href="https://sgnldk.com/about/" class="hover:text-zinc-500">About</a> | <a href="https://sgnldk.com/contact.html" class="hover:text-zinc-500">Contact</a> |
+                <a href="https://sgnldk.com/privacy.html" class="hover:text-zinc-500">Privacy</a> |
+                <a href="https://sgnldk.com/terms.html" class="hover:text-zinc-500">Terms</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    (function(){var b=document.getElementById('mobile-menu-btn'),m=document.getElementById('mobile-menu');if(b&&m){b.addEventListener('click',function(){m.classList.toggle('hidden');});}})();
+    </script>
+</body>
+</html>
